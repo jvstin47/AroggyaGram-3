@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   X,
@@ -19,12 +19,17 @@ import {
   Moon,
   Sun,
   Key,
-  MessageSquare
+  MessageSquare,
+  Cpu,
+  Gauge
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { AIKeyService } from '@/services/ai/aiKey.service';
 import { getTranslation } from '@/i18n/translations';
+import { useAroggyaDex } from '@/hooks/useAroggyaDex';
+import { DevicePerformanceDiagnostics } from '@/components/diagnostics/DevicePerformanceDiagnostics';
+import { PerformanceLevel } from '@/services/performance/aroggyaDex.service';
 
 interface DrawerMenuProps {
   isOpen: boolean;
@@ -36,6 +41,8 @@ export const DrawerMenu: React.FC<DrawerMenuProps> = ({ isOpen, onClose }) => {
   const { user, profile, signOut } = useAuth();
   const { darkMode, toggleDarkMode } = useAccessibility();
   const t = getTranslation(profile?.language);
+  const { profile: dexProfile, isThrottled } = useAroggyaDex();
+  const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState(false);
 
   if (!isOpen) return null;
 
@@ -236,6 +243,33 @@ export const DrawerMenu: React.FC<DrawerMenuProps> = ({ isOpen, onClose }) => {
             </div>
           </button>
 
+          {/* Droid-Dex Hardware Diagnostics */}
+          <button
+            onClick={() => setIsDiagnosticsOpen(true)}
+            className="w-full flex items-center justify-between px-3 py-3 rounded-2xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-sm transition-colors text-left"
+          >
+            <div className="flex items-center gap-3">
+              <Cpu className="w-5 h-5 text-teal-600 dark:text-teal-400" />
+              <span>Device Health (Droid-Dex)</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span
+                className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
+                  isThrottled
+                    ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 animate-pulse'
+                    : dexProfile.overallLevel === PerformanceLevel.EXCELLENT
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300'
+                    : dexProfile.overallLevel === PerformanceLevel.HIGH
+                    ? 'bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300'
+                    : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                }`}
+              >
+                {isThrottled ? 'ECO MODE' : dexProfile.overallLevelName}
+              </span>
+              <ChevronRight className="w-4 h-4 text-stone-400" />
+            </div>
+          </button>
+
           <button
             onClick={() => handleNavigate('/profile')}
             className="w-full flex items-center justify-between px-3 py-3 rounded-2xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-sm transition-colors text-left"
@@ -259,6 +293,12 @@ export const DrawerMenu: React.FC<DrawerMenuProps> = ({ isOpen, onClose }) => {
           </button>
         </div>
       </div>
+
+      {/* Droid-Dex Hardware Diagnostics Modal */}
+      <DevicePerformanceDiagnostics
+        isOpen={isDiagnosticsOpen}
+        onClose={() => setIsDiagnosticsOpen(false)}
+      />
     </div>
   );
 };

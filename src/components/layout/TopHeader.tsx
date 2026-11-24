@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
-import { Menu, ShieldCheck, Moon, Sun } from 'lucide-react';
+import { Menu, ShieldCheck, Moon, Sun, Activity, Gauge } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
+import { useAroggyaDex } from '@/hooks/useAroggyaDex';
 import { useNavigate } from 'react-router-dom';
 import { DrawerMenu } from './DrawerMenu';
+import { DevicePerformanceDiagnostics } from '@/components/diagnostics/DevicePerformanceDiagnostics';
 
 export const TopHeader: React.FC = () => {
   const navigate = useNavigate();
   const { user, profile, signInDev } = useAuth();
   const { darkMode, toggleDarkMode } = useAccessibility();
+  const { isEcoMode, profile: dexProfile } = useAroggyaDex();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
 
   return (
     <>
@@ -36,6 +40,21 @@ export const TopHeader: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Droid-Dex Hardware Performance Diagnostics Pill */}
+            <button
+              type="button"
+              onClick={() => setDiagnosticsOpen(true)}
+              aria-label="Open Droid-Dex hardware performance diagnostics"
+              title={`Device Performance: ${dexProfile.overallLevelName} (${dexProfile.adaptiveMode})`}
+              className={`p-2 rounded-full border transition-all active:scale-95 flex items-center gap-1 ${
+                isEcoMode
+                  ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-800'
+                  : 'bg-emerald-50 dark:bg-emerald-950/60 text-[#005448] dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+              }`}
+            >
+              <Gauge className="w-4 h-4" />
+            </button>
+
             {/* Dark Mode Toggle Button */}
             <button
               type="button"
@@ -69,6 +88,7 @@ export const TopHeader: React.FC = () => {
       </header>
 
       <DrawerMenu isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <DevicePerformanceDiagnostics isOpen={diagnosticsOpen} onClose={() => setDiagnosticsOpen(false)} />
     </>
   );
 };

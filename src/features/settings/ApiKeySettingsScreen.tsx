@@ -27,13 +27,13 @@ export const ApiKeySettingsScreen: React.FC = () => {
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [currentMasked, setCurrentMasked] = useState(AIKeyService.getMaskedKey());
   const [hasCustomKey, setHasCustomKey] = useState(AIKeyService.hasCustomKey());
-  const [modelMode, setModelMode] = useState<GeminiModelMode>(AIKeyService.getModel());
+  const [modelMode, setModelMode] = useState<GeminiModelMode>(AIKeyService.getSavedModel());
   const [modelChangeSuccess, setModelChangeSuccess] = useState(false);
 
   useEffect(() => {
     setCurrentMasked(AIKeyService.getMaskedKey());
     setHasCustomKey(AIKeyService.hasCustomKey());
-    setModelMode(AIKeyService.getModel());
+    setModelMode(AIKeyService.getSavedModel());
   }, []);
 
   const handleSelectModel = (mode: GeminiModelMode) => {

@@ -1,14 +1,21 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { RequestService } from '@/services/requests/request.service';
+import { useAroggyaDex } from '@/hooks/useAroggyaDex';
 import type { RequestItem, RequestStatus } from '@/types/database.types';
 
 export const useRequestsQuery = () => {
   const queryClient = useQueryClient();
+  const { recommendedPollingSec } = useAroggyaDex();
+
+  // Droid-Dex Adaptive Polling: dynamically adapts query staleTime and polling rate
+  // based on device battery, thermal state, and network bandwidth
+  const pollingIntervalMs = Math.max(10, recommendedPollingSec) * 1000;
 
   const query = useQuery({
     queryKey: ['requests'],
     queryFn: () => RequestService.getRequests(),
-    staleTime: 1000 * 30
+    staleTime: pollingIntervalMs,
+    refetchInterval: pollingIntervalMs
   });
 
   const createMutation = useMutation({

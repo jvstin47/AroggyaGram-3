@@ -5,11 +5,13 @@ import { ArrowLeft, Newspaper, Calendar, ShieldCheck, HeartPulse, ExternalLink }
 import { useAuth } from '@/contexts/AuthContext';
 import { getTranslation } from '@/i18n/translations';
 import { NewsService, type NewsItem } from '@/services/news/news.service';
+import { useAroggyaDex } from '@/hooks/useAroggyaDex';
 
 export const NewsScreen: React.FC = () => {
   const navigate = useNavigate();
   const { profile } = useAuth();
   const t = getTranslation(profile?.language);
+  const { getOptimizedImageUrl, isEcoMode } = useAroggyaDex();
   const [newsList, setNewsList] = React.useState<NewsItem[]>([]);
   const [loading, setLoading] = React.useState(true);
 
@@ -66,11 +68,11 @@ export const NewsScreen: React.FC = () => {
           >
             <div className="relative h-44 w-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
               <img
-                src={item.imageUrl}
+                src={getOptimizedImageUrl(item.imageUrl, 720)}
                 alt={item.title}
                 onError={(e) => {
                   const target = e.currentTarget;
-                  const fallback = 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80';
+                  const fallback = getOptimizedImageUrl('https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80', 720);
                   if (target.src !== fallback) {
                     target.src = fallback;
                   }

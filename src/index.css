@@ -107,3 +107,17 @@
   content-visibility: auto;
   contain-intrinsic-size: 0 120px;
 }
+
+/* Droid-Dex Inspired Thermal Eco & Battery Protection Mode */
+html.thermal-eco-mode *,
+html.thermal-eco-mode *::before,
+html.thermal-eco-mode *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+html.thermal-eco-mode .leaflet-tile {
+  filter: none !important;
+}
+

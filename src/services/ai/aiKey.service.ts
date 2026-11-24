@@ -3,6 +3,8 @@
  * Stores user-configured key in localStorage so users can supply their own Google AI Studio API key.
  */
 
+import { AroggyaDexService, PerformanceLevel } from '@/services/performance/aroggyaDex.service';
+
 const STORAGE_KEY = 'aroggya_gemini_api_key';
 const MODEL_STORAGE_KEY = 'aroggya_gemini_model_mode';
 
@@ -10,10 +12,9 @@ export type GeminiModelMode = 'gemini-2.5-flash' | 'gemini-3.6-flash';
 
 export class AIKeyService {
   /**
-   * Get currently selected Gemini model mode.
-   * Defaults to 'gemini-2.5-flash'.
+   * Get raw saved Gemini model mode preference without thermal overrides.
    */
-  public static getModel(): GeminiModelMode {
+  public static getSavedModel(): GeminiModelMode {
     if (typeof window !== 'undefined' && window.localStorage) {
       const saved = localStorage.getItem(MODEL_STORAGE_KEY);
       if (saved === 'gemini-3.6-flash' || saved === 'gemini-2.5-flash') {
@@ -21,6 +22,26 @@ export class AIKeyService {
       }
     }
     return 'gemini-2.5-flash';
+  }
+
+  /**
+   * Get currently active Gemini model mode.
+   * Defaults to 'gemini-2.5-flash'.
+   * If allowThermalFallback is true and device is overheating/throttling,
+   * automatically downgrades to 'gemini-2.5-flash' to preserve device thermals.
+   */
+  public static getModel(allowThermalFallback: boolean = true): GeminiModelMode {
+    const saved = this.getSavedModel();
+    if (allowThermalFallback && saved === 'gemini-3.6-flash') {
+      try {
+        const dex = AroggyaDexService.getInstance().getProfile();
+        if (dex.thermal.level <= PerformanceLevel.LOW || dex.adaptiveMode === 'THERMAL_ECO_SAVE') {
+          console.warn('[AIKeyService] Automatically downshifting Gemini 3.6 -> 2.5 Flash to relieve device thermals');
+          return 'gemini-2.5-flash';
+        }
+      } catch {}
+    }
+    return saved;
   }
 
   /**
