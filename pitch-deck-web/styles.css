@@ -237,12 +237,29 @@ code {
 
 .slide--demo {
   background: var(--bg-sage);
-  padding-top: 1.75rem;
-  padding-bottom: 6.25rem;
+  padding-top: 1.1rem;
+  padding-bottom: 5.5rem;
+  justify-content: flex-start;
 }
 
 .slide--demo .slide__inner {
-  gap: 1.15rem;
+  gap: 0.75rem;
+}
+
+.slide--demo .slide-meta-rule {
+  padding-bottom: 0.35rem;
+}
+
+.slide--demo .slide__header {
+  gap: 0.22rem;
+}
+
+.slide--demo .slide__title {
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+}
+
+.slide--demo .slide__lead {
+  font-size: 0.88rem;
 }
 
 .slide__inner {
@@ -926,11 +943,11 @@ code {
   background: var(--bg-card);
   border: 1px solid var(--border-sage);
   border-radius: var(--radius-xl);
-  padding: 1.15rem;
+  padding: 1rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.78rem;
+  gap: 0.58rem;
 }
 
 .sim-phone__notch {
@@ -1010,9 +1027,10 @@ code {
   width: 100%;
   border: 1.5px solid var(--border-sage);
   border-radius: 14px;
-  padding: 0.75rem 0.9rem;
+  padding: 0.58rem 0.8rem;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
+  min-height: 58px;
   color: var(--ink);
   background: var(--bg-cream);
   resize: vertical;
@@ -1051,7 +1069,7 @@ code {
   width: 100%;
   border: none;
   border-radius: 999px;
-  padding: 0.88rem 1.2rem;
+  padding: 0.72rem 1.05rem;
   background: var(--moss);
   color: #ffffff;
   font-weight: 700;
@@ -1150,8 +1168,8 @@ code {
   background: var(--bg-cream);
   border: 1px solid var(--border-sage);
   border-radius: 14px;
-  padding: 0.85rem 1rem;
-  font-size: 0.82rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.78rem;
 }
 
 .sim-directives.is-emergency {
@@ -1193,6 +1211,7 @@ code {
 .kanji-map__svg {
   width: 100%;
   height: auto;
+  max-height: 148px;
   display: block;
 }
 
