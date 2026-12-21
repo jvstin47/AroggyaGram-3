@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AroggyaGram 3 — Intelligent Community Health-Response Network</title>
+  <meta
+    name="description"
+    content="Deterministic 108 safety triage, 100-point explainable responder matching, and Droid-Dex thermal adaptation. 1st Place ACM Vibefest 2026. Android APK v1.0.4."
+  />
+  <meta name="theme-color" content="#2C3A22" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AroggyaGram 3 — Intelligent Community Health-Response Network" />
+  <meta
+    property="og:description"
+    content="10-stage Care Case state machine, deterministic SafetyEngine 108 bypass, 100-pt responder matching, and Capacitor 6 Android APK v1.0.4."
+  />
+  <meta property="og:image" content="/assets/logo.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AroggyaGram 3 — Interactive Pitch Deck & Triage Demo" />
+  <meta
+    name="twitter:description"
+    content="1st Place ACM Vibefest 2026. Test the deterministic triage pipeline in-browser or download Android APK v1.0.4."
+  />
+  <meta name="twitter:image" content="/assets/logo.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;500;600;700&family=Urbanist:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Initial Brand Preloader (Auto-dismisses on fonts/DOM ready or 450ms) -->
+  <div id="app-preloader" class="preloader" role="status" aria-label="Loading AroggyaGram 3">
+    <div class="preloader__inner">
+      <div class="preloader__ring">
+        <img src="/assets/logo.jpg" alt="" class="preloader__logo" />
+      </div>
+      <span class="preloader__label">Initializing Care-Case Engine…</span>
+      <div class="preloader__bar"><div class="preloader__bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Subtle Archival Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Progress & Navigation Bar -->
+  <header class="top-nav anim-nav" role="banner">
+    <div class="top-nav__inner">
+      <a href="#slide-1" class="brand-chip" aria-label="AroggyaGram Home">
+        <img src="/assets/logo.jpg" alt="AroggyaGram Logo" class="brand-chip__logo" />
+        <div class="brand-chip__text">
+          <span class="brand-chip__name">AroggyaGram 3</span>
+          <span class="brand-chip__tag">ACM Vibefest 2026 • 1st Place</span>
+        </div>
+      </a>
+
+      <nav class="top-nav__links" aria-label="Deck Sections">
+        <a href="#slide-2" class="nav-link" data-slide-target="1">Problem</a>
+        <a href="#slide-3" class="nav-link" data-slide-target="2">Care-Case Loop</a>
+        <a href="#slide-4" class="nav-link nav-link--highlight" data-slide-target="3">Live Triage Demo</a>
+        <a href="#slide-5" class="nav-link" data-slide-target="4">Innovations</a>
+        <a href="#slide-6" class="nav-link" data-slide-target="5">Kanjirappally Pilot</a>
+      </nav>
+
+      <div class="top-nav__actions">
+        <button
+          id="stage-timer-btn"
+          type="button"
+          class="btn-pill btn-pill--ghost"
+          title="Toggle 2-minute stage demo countdown"
+          aria-label="Toggle 2-minute stage demo timer"
+        >
+          <span class="timer-dot"></span>
+          <span id="stage-timer-display">02:00</span>
+        </button>
+        <a
+          href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk"
+          class="btn-pill btn-pill--primary"
+          rel="noopener noreferrer"
+          download
+        >
+          <span>APK v1.0.4</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+    </div>
+  </header>
+
+  <main id="deck-container" class="deck">
+    <!-- SLIDE 1: HERO -->
+    <section id="slide-1" class="slide slide--hero" data-slide-index="0" aria-labelledby="hero-title">
+      <div class="hero-botanical-bg" aria-hidden="true">
+        <div class="fern-glow fern-glow--left"></div>
+        <div class="fern-glow fern-glow--right"></div>
+        <svg class="orbital-rings" viewBox="0 0 800 800" fill="none">
+          <circle cx="400" cy="400" r="180" stroke="#28311F" stroke-opacity="0.06" stroke-width="1" />
+          <circle cx="400" cy="400" r="270" stroke="#28311F" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="400" cy="400" r="360" stroke="#28311F" stroke-opacity="0.045" stroke-width="1" />
+          <circle cx="580" cy="400" r="3.5" fill="#2C3A22" fill-opacity="0.22" />
+          <circle cx="209" cy="209" r="3.5" fill="#005448" fill-opacity="0.22" />
+        </svg>
+        <svg class="fern-silhouette fern-silhouette--left" viewBox="0 0 320 420" fill="none">
+          <path d="M20 410 C80 300, 140 190, 240 40" stroke="#28311F" stroke-opacity="0.08" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="110" cy="260" rx="58" ry="18" transform="rotate(-24 110 260)" fill="#2C3A22" fill-opacity="0.06"/>
+          <ellipse cx="145" cy="200" rx="52" ry="16" transform="rotate(-28 145 200)" fill="#2C3A22" fill-opacity="0.06"/>
+          <ellipse cx="178" cy="140" rx="44" ry="14" transform="rotate(-32 178 140)" fill="#2C3A22" fill-opacity="0.06"/>
+          <ellipse cx="75" cy="315" rx="64" ry="20" transform="rotate(-18 75 315)" fill="#A9D18E" fill-opacity="0.18"/>
+        </svg>
+        <svg class="fern-silhouette fern-silhouette--right" viewBox="0 0 320 420" fill="none">
+          <path d="M300 410 C240 300, 180 190, 80 40" stroke="#28311F" stroke-opacity="0.08" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="210" cy="260" rx="58" ry="18" transform="rotate(24 210 260)" fill="#2C3A22" fill-opacity="0.06"/>
+          <ellipse cx="175" cy="200" rx="52" ry="16" transform="rotate(28 175 200)" fill="#2C3A22" fill-opacity="0.06"/>
+          <ellipse cx="142" cy="140" rx="44" ry="14" transform="rotate(32 142 140)" fill="#2C3A22" fill-opacity="0.06"/>
+          <ellipse cx="245" cy="315" rx="64" ry="20" transform="rotate(18 245 315)" fill="#A9D18E" fill-opacity="0.18"/>
+        </svg>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <div class="hero-card__badges anim-sub">
+            <span class="award-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              1st Place • ACM Vibefest 2026
+            </span>
+            <span class="version-badge">APK v1.0.4 • Droid-Dex Thermal Engine • MIT</span>
+          </div>
+
+          <div class="hero-brand-inline anim-sub">
+            <img src="/assets/logo.jpg" alt="AroggyaGram 3 Brand Mark" class="hero-logo-sm" />
+            <span class="hero-brand-kicker">AroggyaGram 3 · Intelligent Community Health-Response Network</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-headline">
+            <span class="hero-line anim-line">Triage Spoken Distress.</span>
+            <span class="hero-line anim-line">Dispatch Real-World Care.</span>
+          </h1>
+
+          <p class="hero-sub anim-sub">
+            Turning unstructured human needs into coordinated real-world healthcare action —<br class="desktop-br" />
+            deterministic 108 safety bypass, 100-pt responder matching, and 5-language voice intake.
+          </p>
+
+          <div class="hero-ctas anim-cta">
+            <a href="#slide-4" class="cta-btn cta-btn--moss" data-jump-slide="3">
+              <span>Launch Live Triage Demo</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk"
+              class="cta-btn cta-btn--glass"
+              rel="noopener noreferrer"
+              download
+            >
+              <span>Download APK (v1.0.4 · 5.63 MB)</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="https://github.com/jvstin47/AroggyaGram-3/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-btn cta-btn--outline"
+            >
+              <span>GitHub Releases</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Frosted-Glass Telemetry Cards -->
+        <div class="glass-cards-row" aria-label="Verified System Telemetry">
+          <!-- Card 1: 7-Day Dispatch Latency Bars -->
+          <article class="glass-card glass-card--sage anim-card" data-spotlight>
+            <div class="glass-card__top">
+              <span class="glass-card__title">Dispatch Latency</span>
+              <span class="glass-card__pill" id="dispatch-pill">Pilot · &lt; 40s</span>
+            </div>
+            <div class="sleep-bars" aria-label="7-day dispatch readiness bars">
+              <button type="button" class="bar-col" data-day="Mon" data-val="38s"><div class="bar-fill" style="--h: 74%"><span>38s</span></div><label>M</label></button>
+              <button type="button" class="bar-col" data-day="Tue" data-val="34s"><div class="bar-fill" style="--h: 82%"><span>34s</span></div><label>T</label></button>
+              <button type="button" class="bar-col" data-day="Wed" data-val="39s"><div class="bar-fill" style="--h: 69%"><span>39s</span></div><label>W</label></button>
+              <button type="button" class="bar-col is-selected" data-day="Thu" data-val="31s"><div class="bar-fill" style="--h: 90%"><span>31s</span></div><label>T</label></button>
+              <button type="button" class="bar-col" data-day="Fri" data-val="35s"><div class="bar-fill" style="--h: 78%"><span>35s</span></div><label>F</label></button>
+              <button type="button" class="bar-col" data-day="Sat" data-val="36s"><div class="bar-fill" style="--h: 76%"><span>36s</span></div><label>S</label></button>
+              <button type="button" class="bar-col" data-day="Sun" data-val="33s"><div class="bar-fill" style="--h: 85%"><span>33s</span></div><label>S</label></button>
+            </div>
+            <p class="glass-card__note" id="dispatch-note">Thu peak: 31s from voice intake to matched responder.</p>
+          </article>
+
+          <!-- Card 2: Deterministic SafetyEngine -->
+          <article class="glass-card glass-card--moss anim-card" data-spotlight>
+            <div class="glass-card__top">
+              <span class="glass-card__title">SafetyEngine</span>
+              <span class="glass-card__pill">7 / 7 Vitest</span>
+            </div>
+            <div class="biomarker-center">
+              <button type="button" class="biomarker-chip" id="safety-cycle-btn" title="Tap to inspect safety guardrails">
+                <span class="biomarker-value" id="safety-chip-val">14 ms</span>
+                <span class="biomarker-status" id="safety-chip-status">DETERMINISTIC 108 BYPASS</span>
+                <span class="biomarker-sub" id="safety-chip-sub">Cardiac · Chest pain / left arm triggers ↻</span>
+              </button>
+            </div>
+            <p class="glass-card__note">Hard-coded red-flag rules block volunteer diversion on acute calls.</p>
+          </article>
+
+          <!-- Card 3: Matching & Droid-Dex Thermal -->
+          <article class="glass-card glass-card--fern anim-card" data-spotlight>
+            <div class="glass-card__top">
+              <span class="glass-card__title">Droid-Dex v1.0.4</span>
+              <span class="glass-card__pill">Thermal Guard</span>
+            </div>
+            <div class="hrv-chart-wrap">
+              <svg viewBox="0 0 260 110" class="hrv-svg" role="img" aria-label="Responder match score curve">
+                <defs>
+                  <linearGradient id="hrvFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 10 72 L 50 58 L 90 66 L 130 40 L 170 48 L 210 28 L 250 22 L 250 100 L 10 100 Z" fill="url(#hrvFill)" />
+                <path id="hrv-line-path" d="M 10 72 L 50 58 L 90 66 L 130 40 L 170 48 L 210 28 L 250 22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle class="hrv-pulse-dot" cx="250" cy="22" r="4.5" fill="#A9D18E" stroke="#FFFFFF" stroke-width="2"/>
+              </svg>
+              <div class="hrv-days">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+            </div>
+            <p class="glass-card__note">Thermal headroom polling + Gemini 3.6→2.5 Flash auto-downshift.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <section id="slide-2" class="slide" data-slide-index="1" aria-labelledby="crisis-title">
+      <div class="slide__inner">
+        <div class="slide-meta-rule" aria-hidden="true">
+          <span>AROGGYAGRAM 3 // RURAL CARE GAPS</span>
+          <span>02 / 07 ↙</span>
+        </div>
+        <div class="slide__header">
+          <span class="eyebrow eyebrow--danger">01 • Why Existing Apps Fail Rural Patients</span>
+          <h2 id="crisis-title" class="slide__title">The 40-Kilometer Healthcare Desert</h2>
+          <p class="slide__lead">
+            Chatbots stop at text advice. Delivery apps treat insulin like groceries. SOS buttons sound alarms without clinical triage or physical follow-through.
+          </p>
+        </div>
+
+        <div class="stat-grid-3">
+          <article class="stat-card">
+            <span class="stat-card__value text-danger">65%</span>
+            <h3 class="stat-card__label">Rural Population</h3>
+            <p class="stat-card__desc">650M+ citizens live in rural panchayats served by under 30% of emergency healthcare infrastructure.</p>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__value text-amber">90+ Min</span>
+            <h3 class="stat-card__label">Ambulance Transit Lag</h3>
+            <p class="stat-card__desc">Typical emergency response lag across Tier-3 panchayats and hill-block homesteads.</p>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__value text-teal">1 : 10,000</span>
+            <h3 class="stat-card__label">Rural Doctor Ratio</h3>
+            <p class="stat-card__desc">10× below the WHO 1:1,000 benchmark, leaving ASHA workers without live triage tooling.</p>
+          </article>
+        </div>
+
+        <div class="reality-panel">
+          <h3 class="reality-panel__title">Four Operational Failures Solved by AroggyaGram 3</h3>
+          <div class="reality-grid">
+            <div class="reality-item">
+              <strong>1. Missed Chronic Refills</strong>
+              <p>Elderly diabetic and hypertensive patients skip doses when pharmacies are 10–15 km away.</p>
+            </div>
+            <div class="reality-item">
+              <strong>2. Unstructured Paper Logs</strong>
+              <p>ASHA workers lack offline-safe digital intake, triage scoring, and automated caregiver escalation.</p>
+            </div>
+            <div class="reality-item">
+              <strong>3. Dangerous AI Hallucinations</strong>
+              <p>Pure LLM triage can miss acute cardiac/stroke triggers or add seconds of latency in emergencies.</p>
+            </div>
+            <div class="reality-item">
+              <strong>4. Dialect Barriers</strong>
+              <p>Patients describe distress in Malayalam, Hindi, Tamil, or Bengali—not clinical ICD terminology.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: CARE-CASE ARCHITECTURE -->
+    <section id="slide-3" class="slide" data-slide-index="2" aria-labelledby="flow-title">
+      <div class="slide__inner">
+        <div class="slide-meta-rule" aria-hidden="true">
+          <span>AROGGYAGRAM 3 // 10-STAGE CARE CASE</span>
+          <span>03 / 07 ↙</span>
+        </div>
+        <div class="slide__header">
+          <span class="eyebrow">02 • Core Paradigm Shift</span>
+          <h2 id="flow-title" class="slide__title">Every Request Is a First-Class <code>Care Case</code>.</h2>
+          <p class="slide__lead">
+            Instead of ephemeral chat messages, AroggyaGram tracks every need through an audited 10-stage state machine:
+            <code>UNDERSTAND → ASSESS → DECIDE → CONNECT → RESPOND → FOLLOW UP</code>.
+          </p>
+        </div>
+
+        <div class="flow-explorer">
+          <div class="flow-steps" role="tablist" aria-label="Care Case Workflow Steps">
+            <button type="button" class="flow-step is-active" data-flow-step="0" role="tab" aria-selected="true">
+              <span class="flow-step__num">STEP 01</span>
+              <strong>5-Language Voice &amp; Text Intake</strong>
+              <span>Malayalam, Hindi, Tamil, Bengali, English</span>
+            </button>
+            <button type="button" class="flow-step" data-flow-step="1" role="tab" aria-selected="false">
+              <span class="flow-step__num">STEP 02</span>
+              <strong>Deterministic SafetyEngine + Gemini</strong>
+              <span>14 ms red-flag audit • Mandatory 108 bypass</span>
+            </button>
+            <button type="button" class="flow-step" data-flow-step="2" role="tab" aria-selected="false">
+              <span class="flow-step__num">STEP 03</span>
+              <strong>100-Pt Explainable MatchingService</strong>
+              <span>Distance, skills, availability &amp; reliability</span>
+            </button>
+            <button type="button" class="flow-step" data-flow-step="3" role="tab" aria-selected="false">
+              <span class="flow-step__num">STEP 04</span>
+              <strong>Supabase RLS Sync &amp; Follow-Up</strong>
+              <span>22 relational tables + offline reconciliation</span>
+            </button>
+          </div>
+
+          <div class="flow-detail-card" id="flow-detail-card" aria-live="polite">
+            <!-- Populated safely via DOM nodes by app.js -->
+          </div>
+        </div>
+
+        <div class="state-machine-bar" aria-label="10-Stage Care Case State Machine">
+          <span class="sm-pill">DRAFT</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">ANALYZING</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">ASSESSED</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">ACTION_REQUIRED</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">MATCHING</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">ASSIGNED</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">IN_PROGRESS</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">COMPLETED</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill">FOLLOW_UP</span>
+          <span class="sm-arrow">→</span>
+          <span class="sm-pill sm-pill--done">RESOLVED</span>
+          <span class="sm-pill sm-pill--emergency">ESCALATED (108 Bypass)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LIVE INTERACTIVE TRIAGE SIMULATOR -->
+    <section id="slide-4" class="slide slide--demo" data-slide-index="3" aria-labelledby="demo-title">
+      <div class="slide__inner">
+        <div class="slide-meta-rule" aria-hidden="true">
+          <span>AROGGYAGRAM 3 // INTERACTIVE TRIAGE SANDBOX</span>
+          <span>04 / 07 ↙</span>
+        </div>
+        <div class="slide__header">
+          <span class="eyebrow">03 • Live In-Browser Simulator</span>
+          <h2 id="demo-title" class="slide__title">Test <code>SafetyEngine</code> &amp; <code>MatchingService</code></h2>
+          <p class="slide__lead">
+            Runs the exact red-flag rules from <code>safetyEngine.ts</code> and 100-point scoring from <code>matching.service.ts</code> locally in your browser.
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Left: Citizen Intake & Controls -->
+          <div class="sim-phone">
+            <div class="sim-phone__notch">
+              <span>AroggyaGram v1.0.4 • Kanjirappally Node</span>
+              <span class="sim-online-dot">● LIVE</span>
+            </div>
+
+            <div class="sim-section">
+              <label class="sim-label" for="sim-scenario-presets">1. Test Scenarios</label>
+              <div id="sim-scenario-presets" class="preset-chips">
+                <button type="button" class="preset-chip is-active" data-preset="cardiac">
+                  🚨 Chest Pain (Cardiac)
+                </button>
+                <button type="button" class="preset-chip" data-preset="insulin">
+                  💊 Insulin Refill (Malayalam)
+                </button>
+                <button type="button" class="preset-chip" data-preset="fall">
+                  🩹 Elderly Fall (Lives Alone)
+                </button>
+                <button type="button" class="preset-chip" data-preset="fever">
+                  🌡️ Fever &amp; Cough (Routine)
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-section">
+              <div class="sim-label-row">
+                <label class="sim-label" for="sim-input">2. Citizen Voice / Text Intake</label>
+                <select id="sim-lang" class="sim-select" aria-label="Input language">
+                  <option value="en">English</option>
+                  <option value="ml">Malayalam + English</option>
+                  <option value="hi">Hindi + English</option>
+                </select>
+              </div>
+              <textarea
+                id="sim-input"
+                class="sim-textarea"
+                rows="3"
+                maxlength="400"
+                placeholder="Describe symptoms, missed medications, or emergency..."
+              ></textarea>
+            </div>
+
+            <div class="sim-section">
+              <span class="sim-label">3. Vulnerability Modifiers</span>
+              <div class="toggle-row">
+                <label class="toggle-pill">
+                  <input type="checkbox" id="ctx-alone" checked />
+                  <span>Lives Alone (+25)</span>
+                </label>
+                <label class="toggle-pill">
+                  <input type="checkbox" id="ctx-elderly" checked />
+                  <span>Age 70+ (+20)</span>
+                </label>
+                <label class="toggle-pill">
+                  <input type="checkbox" id="ctx-mobility" />
+                  <span>Impaired Mobility (+25)</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="button" id="run-triage-btn" class="sim-run-btn">
+              <span id="run-btn-label">Run Triage &amp; Dispatch Pipeline</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <!-- Right: Live Pipeline Output + Map -->
+          <div class="sim-output" id="sim-output-panel" aria-live="polite">
+            <div class="sim-loading-bar" id="sim-loading-bar" aria-hidden="true">
+              <div class="sim-loading-bar__fill"></div>
+            </div>
+
+            <div class="sim-output__header">
+              <div>
+                <span class="sim-output__eyebrow" id="sim-stage-trace">SafetyEngine → SituationEngine → MatchingService</span>
+                <h3 id="sim-case-title" class="sim-output__title">Acute Cardiac Emergency</h3>
+              </div>
+              <div class="sim-badges">
+                <span id="sim-risk-badge" class="risk-badge risk-badge--critical">CRITICAL</span>
+                <span id="sim-state-badge" class="state-badge">ESCALATED (108)</span>
+              </div>
+            </div>
+
+            <div class="sim-metrics-row">
+              <div class="sim-metric-box">
+                <span>Vulnerability Score</span>
+                <strong id="sim-vuln-score">95 / 100</strong>
+              </div>
+              <div class="sim-metric-box">
+                <span>Dispatch Pathway</span>
+                <strong id="sim-pathway">108 Ambulance Bypass</strong>
+              </div>
+              <div class="sim-metric-box">
+                <span>Triage Latency</span>
+                <strong id="sim-latency">14 ms (Deterministic)</strong>
+              </div>
+            </div>
+
+            <div id="sim-directives-box" class="sim-directives">
+              <!-- Populated safely by app.js -->
+            </div>
+
+            <div class="sim-map-grid">
+              <div class="kanji-map" aria-label="Kanjirappally Dispatch Map">
+                <div class="kanji-map__header">
+                  <span>Leaflet + OSM • Kanjirappally Block</span>
+                  <span id="map-radius-label">5 km radius</span>
+                </div>
+                <svg viewBox="0 0 360 190" class="kanji-map__svg" role="img" aria-label="Map of Kanjirappally facilities and responder route">
+                  <rect width="360" height="190" fill="#F2F6F4" rx="12" />
+                  <path d="M 15 140 Q 120 110 190 95 T 345 45" stroke="#D5E3DD" stroke-width="6" fill="none" />
+                  <path d="M 40 30 Q 130 85 210 135 T 330 165" stroke="#DCE7E2" stroke-width="4" fill="none" />
+                  <path id="map-route-line" d="M 180 95 L 275 55" stroke="#D62828" stroke-width="2.5" stroke-dasharray="5 4" fill="none" />
+                  <circle id="map-pulse-ring" class="map-radar-pulse" cx="180" cy="95" r="24" fill="rgba(214, 40, 40, 0.14)" stroke="rgba(214, 40, 40, 0.4)" stroke-width="1.5" />
+                  <g class="map-pin is-interactive" data-facility="MaryQueens Mission Hospital • 1.8 km • 24/7 Trauma & ICU" transform="translate(275, 55)" tabindex="0" role="button" aria-label="Inspect MaryQueens Mission Hospital">
+                    <circle r="7" fill="#2C3A22" />
+                    <text x="11" y="4" font-size="9" font-weight="700" fill="#28311F">MaryQueens Mission (1.8 km)</text>
+                  </g>
+                  <g class="map-pin is-interactive" data-facility="Kanjirappally General CHC • 2.4 km • Public Diagnostics & Pharmacy" transform="translate(82, 46)" tabindex="0" role="button" aria-label="Inspect Kanjirappally CHC">
+                    <circle r="6" fill="#005448" />
+                    <text x="-52" y="-10" font-size="8.5" font-weight="600" fill="#3B4D49">Kanjirappally CHC</text>
+                  </g>
+                  <g class="map-pin is-interactive" data-facility="Chirakkadavu PHC • 3.1 km • ASHA Coordination & Maternal Hub" transform="translate(95, 148)" tabindex="0" role="button" aria-label="Inspect Chirakkadavu PHC">
+                    <circle r="6" fill="#2E7A5B" />
+                    <text x="-38" y="16" font-size="8.5" font-weight="600" fill="#3B4D49">Chirakkadavu PHC</text>
+                  </g>
+                  <g class="map-pin is-interactive" data-facility="St. Dominic's 24/7 Pharmacy • 2.0 km • Nocturnal Insulin & BP Stock" transform="translate(268, 145)" tabindex="0" role="button" aria-label="Inspect St. Dominic's 24/7 Pharmacy">
+                    <circle r="6" fill="#7C3AED" />
+                    <text x="-36" y="16" font-size="8.5" font-weight="600" fill="#3B4D49">St. Dominic's 24/7</text>
+                  </g>
+                  <g id="map-volunteer-pin" transform="translate(128, 80)">
+                    <circle r="7" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="-32" y="-12" font-size="8.5" font-weight="700" fill="#1D4ED8">Volunteer (1.1 km)</text>
+                  </g>
+                  <g transform="translate(180, 95)">
+                    <circle r="8" fill="#D62828" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text x="11" y="4" font-size="9.5" font-weight="800" fill="#D62828">Patient</text>
+                  </g>
+                </svg>
+                <div class="kanji-map__readout" id="map-facility-readout">Tap any facility pin to inspect distance &amp; capability</div>
+              </div>
+
+              <div class="match-card" id="sim-match-card">
+                <!-- Populated safely by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: REAL ENGINEERING INNOVATIONS & SECURITY -->
+    <section id="slide-5" class="slide" data-slide-index="4" aria-labelledby="arch-title">
+      <div class="slide__inner">
+        <div class="slide-meta-rule" aria-hidden="true">
+          <span>AROGGYAGRAM 3 // ENGINEERING INNOVATIONS</span>
+          <span>05 / 07 ↙</span>
+        </div>
+        <div class="slide__header">
+          <span class="eyebrow">04 • What We Actually Built</span>
+          <h2 id="arch-title" class="slide__title">Four Concrete Engineering Innovations</h2>
+          <p class="slide__lead">
+            React 19 + Vite 5 + Tailwind v4 → Gemini Flash + SafetyEngine → Supabase PostgreSQL (RLS) → Capacitor 6 Android APK (v1.0.4).
+          </p>
+        </div>
+
+        <div class="arch-pipeline">
+          <div class="arch-node">
+            <span class="arch-node__tag">01 • ANTI-HALLUCINATION</span>
+            <h3>Deterministic SafetyEngine</h3>
+            <p>Hard-coded cardiac, FAST stroke, respiratory, trauma, and toxic red-flag rules execute in 14 ms—bypassing volunteer matching straight to 108.</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node arch-node--accent">
+            <span class="arch-node__tag">02 • THERMAL ENGINE (v1.0.4)</span>
+            <h3>AroggyaDexPlugin (Droid-Dex)</h3>
+            <p>Native Android Java plugin reads <code>PowerManager.getThermalHeadroom()</code>, activates <code>.thermal-eco-mode</code> CSS shedding, and downshifts Gemini 3.6→2.5 Flash.</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="arch-node__tag">03 • EXPLAINABLE DISPATCH</span>
+            <h3>100-Pt MatchingService</h3>
+            <p>Scores responders across Distance (40), Skills (30), Availability (15), and Reliability (15) with a transparent "Why this match?" audit card.</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="arch-node__tag">04 • WEB &amp; DATA SECURITY</span>
+            <h3>Supabase RLS + Strict CSP</h3>
+            <p>22 Postgres tables protected by Row Level Security, 10-digit phone validation, strict CSP/HSTS headers, and XSS-safe DOM rendering.</p>
+          </div>
+        </div>
+
+        <div class="bench-strip">
+          <div class="bench-item">
+            <strong>&lt; 850 ms</strong>
+            <span>Cold Launch (Redmi Note 14 5G)</span>
+          </div>
+          <div class="bench-item">
+            <strong>5.63 MB</strong>
+            <span>Compiled Android APK (v1.0.4)</span>
+          </div>
+          <div class="bench-item">
+            <strong>7 / 7</strong>
+            <span>Vitest Safety &amp; Routing Tests</span>
+          </div>
+          <div class="bench-item">
+            <strong>15s Hold</strong>
+            <span>Droid-Dex Hysteresis Anti-Flapping</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: KANJIRAPPALLY PILOT -->
+    <section id="slide-6" class="slide" data-slide-index="5" aria-labelledby="pilot-title">
+      <div class="slide__inner">
+        <div class="slide-meta-rule" aria-hidden="true">
+          <span>AROGGYAGRAM 3 // FIELD DEPLOYMENT</span>
+          <span>06 / 07 ↙</span>
+        </div>
+        <div class="slide__header">
+          <span class="eyebrow">05 • Verified Local Grounding</span>
+          <h2 id="pilot-title" class="slide__title">Kanjirappally Block, Kottayam Ecosystem</h2>
+          <p class="slide__lead">
+            Facility coordinates, emergency contacts, and nocturnal pharmacy data are mapped to real rural care nodes in Kottayam district.
+          </p>
+        </div>
+
+        <div class="pilot-grid">
+          <div class="facility-grid">
+            <article class="facility-card">
+              <span class="facility-tag">Tertiary Trauma • 24/7</span>
+              <h3>MaryQueens Mission Hospital</h3>
+              <p>Multispecialty referral hospital with 24/7 emergency trauma care, cardiology, and ICU backup.</p>
+            </article>
+            <article class="facility-card">
+              <span class="facility-tag">Public CHC • Free Diagnostics</span>
+              <h3>Kanjirappally General Hospital CHC</h3>
+              <p>Public community health centre providing diagnostic testing, fever clinics, and chronic refills.</p>
+            </article>
+            <article class="facility-card">
+              <span class="facility-tag">ASHA Hub • Maternal Care</span>
+              <h3>Chirakkadavu PHC</h3>
+              <p>Sub-block immunization clinic, frontline ASHA coordination hub, and maternal health monitoring.</p>
+            </article>
+            <article class="facility-card">
+              <span class="facility-tag">Nocturnal Dispensary • 24/7</span>
+              <h3>St. Dominic’s 24/7 Pharmacy</h3>
+              <p>Night-time medicine dispensary stocked with insulin, cardiac, and antihypertensive medications.</p>
+            </article>
+          </div>
+
+          <aside class="pilot-sidebar">
+            <div class="pilot-kpi">
+              <strong>180</strong>
+              <span>ASHA Worker Hubs Mapped</span>
+            </div>
+            <div class="pilot-kpi">
+              <strong>100%</strong>
+              <span>Offline Fallback Cache</span>
+            </div>
+            <div class="pilot-kpi">
+              <strong>1-Tap</strong>
+              <span>Non-blocking GPS + 108 SMS SOS</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: VISION & DOWNLOAD -->
+    <section id="slide-7" class="slide slide--closing" data-slide-index="6" aria-labelledby="closing-title">
+      <div class="closing-card">
+        <img src="/assets/logo.jpg" alt="AroggyaGram Logo" class="closing-logo" />
+        <span class="award-badge">1st Place • ACM Vibefest 2026</span>
+        <h2 id="closing-title" class="closing-title">“No Rural Citizen Should Face Illness Alone.”</h2>
+        <p class="closing-desc">
+          AroggyaGram turns any Android smartphone into a multilingual triage, 108 SOS, and neighbor-dispatch terminal—tested on physical Redmi Note 14 5G hardware.
+        </p>
+
+        <div class="closing-grid">
+          <div class="closing-box">
+            <h3>Pilot Deployment</h3>
+            <p>Ready for 4-panchayat field pilot with National Health Mission (NHM) Kerala in Kottayam district.</p>
+          </div>
+          <div class="closing-box">
+            <h3>Next Integrations</h3>
+            <p>ASHA beta cohort onboarding, ABDM Health ID linking, and direct 108 CAD dispatch webhook.</p>
+          </div>
+          <div class="closing-box">
+            <h3>Verify &amp; Install</h3>
+            <p>Download the signed debug APK (v1.0.4, 5.63 MB) or inspect the full MIT codebase on GitHub.</p>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <a
+            href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk"
+            class="cta-btn cta-btn--moss"
+            rel="noopener noreferrer"
+            download
+          >
+            <span>Download Android APK (v1.0.4)</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a
+            href="https://github.com/jvstin47/AroggyaGram-3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-btn cta-btn--outline"
+          >
+            <span>View GitHub Repository</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#slide-4" class="cta-btn cta-btn--glass" data-jump-slide="3">
+            <span>Replay Triage Demo</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Slide Navigator HUD -->
+  <aside class="slide-hud" aria-label="Slide Navigation Controls">
+    <button id="prev-slide-btn" type="button" class="hud-btn" aria-label="Previous slide (Left Arrow)">
+      ←
+    </button>
+    <div id="slide-dots" class="hud-dots" role="tablist" aria-label="Slide Indicators"></div>
+    <span id="slide-counter" class="hud-counter">1 / 7</span>
+    <button id="next-slide-btn" type="button" class="hud-btn" aria-label="Next slide (Right Arrow)">
+      →
+    </button>
+  </aside>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
