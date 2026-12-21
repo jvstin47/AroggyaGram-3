@@ -32,6 +32,7 @@ html {
   background-color: var(--bg-sage);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
@@ -39,7 +40,7 @@ body {
   padding: 0;
   background-color: var(--bg-sage);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.5;
 }
 
@@ -224,7 +225,7 @@ code {
 
 .slide {
   min-height: calc(100svh - 58px);
-  padding: 2.75rem 1.5rem 5.5rem;
+  padding: 2.35rem 1.5rem 6.25rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -236,6 +237,12 @@ code {
 
 .slide--demo {
   background: var(--bg-sage);
+  padding-top: 1.75rem;
+  padding-bottom: 6.25rem;
+}
+
+.slide--demo .slide__inner {
+  gap: 1.15rem;
 }
 
 .slide__inner {
@@ -301,7 +308,7 @@ code {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .fern-glow {
@@ -919,11 +926,11 @@ code {
   background: var(--bg-card);
   border: 1px solid var(--border-sage);
   border-radius: var(--radius-xl);
-  padding: 1.35rem;
+  padding: 1.15rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.78rem;
 }
 
 .sim-phone__notch {
