@@ -36,6 +36,11 @@
     href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;500;600;700&family=Urbanist:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -479,58 +484,11 @@
             <div class="sim-map-grid">
               <div class="kanji-map" aria-label="Kanjirappally Dispatch Map">
                 <div class="kanji-map__header">
-                  <span>Leaflet + OSM • Kanjirappally Block</span>
+                  <span>Leaflet + OSM • Kanjirappally, Kottayam</span>
                   <span id="map-radius-label">5 km radius</span>
                 </div>
-                <svg viewBox="0 0 360 190" class="kanji-map__svg" role="img" aria-label="Map of Kanjirappally facilities and responder route">
-                  <defs>
-                    <pattern id="mapGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#DCE5DE" stroke-width="0.7" />
-                    </pattern>
-                  </defs>
-                  <rect width="360" height="190" fill="#F4F7F3" rx="12" />
-                  <rect width="360" height="190" fill="url(#mapGrid)" rx="12" />
-                  <!-- Topographic contour & highway arteries (NH-183 / Kanjirappally-Erumely) -->
-                  <ellipse cx="180" cy="95" rx="138" ry="74" fill="none" stroke="#CFE0D5" stroke-width="1" stroke-dasharray="3 4" />
-                  <ellipse cx="180" cy="95" rx="76" ry="42" fill="none" stroke="#CFE0D5" stroke-width="1" />
-                  <path d="M 10 144 Q 115 112 185 95 T 350 42" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none" />
-                  <path d="M 10 144 Q 115 112 185 95 T 350 42" stroke="#D5E2DA" stroke-width="4" stroke-linecap="round" fill="none" />
-                  <path d="M 38 26 Q 130 84 210 135 T 335 168" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" />
-                  <path d="M 38 26 Q 130 84 210 135 T 335 168" stroke="#DCE7E0" stroke-width="3" stroke-linecap="round" fill="none" />
-                  <!-- Active Dispatch Route -->
-                  <path id="map-route-line" d="M 180 95 L 275 55" stroke="#D62828" stroke-width="2.5" stroke-dasharray="5 4" fill="none" />
-                  <circle id="map-pulse-ring" class="map-radar-pulse" cx="180" cy="95" r="24" fill="rgba(214, 40, 40, 0.14)" stroke="rgba(214, 40, 40, 0.42)" stroke-width="1.5" />
-                  <!-- Facilities -->
-                  <g class="map-pin is-interactive" data-facility="MaryQueens Mission Hospital • 1.8 km • 24/7 Trauma & ICU" transform="translate(275, 55)" tabindex="0" role="button" aria-label="Inspect MaryQueens Mission Hospital">
-                    <circle r="10" fill="#FFFFFF" stroke="#2C3A22" stroke-width="2" />
-                    <path d="M-3.5 0 H3.5 M0 -3.5 V3.5" stroke="#2C3A22" stroke-width="1.8" stroke-linecap="round" />
-                    <text x="-14" y="3" text-anchor="end" font-size="8.5" font-weight="700" fill="#28311F">MaryQueens (1.8 km)</text>
-                  </g>
-                  <g class="map-pin is-interactive" data-facility="Kanjirappally General CHC • 2.4 km • Public Diagnostics & Pharmacy" transform="translate(82, 46)" tabindex="0" role="button" aria-label="Inspect Kanjirappally CHC">
-                    <circle r="9" fill="#FFFFFF" stroke="#005448" stroke-width="2" />
-                    <path d="M-3 0 H3 M0 -3 V3" stroke="#005448" stroke-width="1.6" stroke-linecap="round" />
-                    <text x="-52" y="-12" font-size="8" font-weight="700" fill="#28311F">Kanjirappally CHC</text>
-                  </g>
-                  <g class="map-pin is-interactive" data-facility="Chirakkadavu PHC • 3.1 km • ASHA Coordination & Maternal Hub" transform="translate(95, 148)" tabindex="0" role="button" aria-label="Inspect Chirakkadavu PHC">
-                    <circle r="9" fill="#FFFFFF" stroke="#2E7A5B" stroke-width="2" />
-                    <circle r="3" fill="#2E7A5B" />
-                    <text x="-38" y="18" font-size="8" font-weight="700" fill="#28311F">Chirakkadavu PHC</text>
-                  </g>
-                  <g class="map-pin is-interactive" data-facility="St. Dominic's 24/7 Pharmacy • 2.0 km • Nocturnal Insulin & BP Stock" transform="translate(268, 145)" tabindex="0" role="button" aria-label="Inspect St. Dominic's 24/7 Pharmacy">
-                    <circle r="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
-                    <rect x="-2.5" y="-2.5" width="5" height="5" rx="1" fill="#7C3AED" />
-                    <text x="-36" y="18" font-size="8" font-weight="700" fill="#28311F">St. Dominic's 24/7</text>
-                  </g>
-                  <g id="map-volunteer-pin" transform="translate(128, 80)">
-                    <circle r="7.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
-                    <text x="-34" y="-12" font-size="8" font-weight="700" fill="#1D4ED8">Responder (1.1 km)</text>
-                  </g>
-                  <g transform="translate(180, 95)">
-                    <circle r="8.5" fill="#D62828" stroke="#FFFFFF" stroke-width="2.5" />
-                    <text x="12" y="4" font-size="9" font-weight="800" fill="#D62828">Patient</text>
-                  </g>
-                </svg>
-                <div class="kanji-map__readout" id="map-facility-readout">Tap any facility pin to inspect distance &amp; capability</div>
+                <div id="kanji-leaflet-map" class="kanji-leaflet-map" role="region" aria-label="Interactive Leaflet map of Kanjirappally healthcare facilities"></div>
+                <div class="kanji-map__readout" id="map-facility-readout">Click any marker on the map to inspect distance &amp; capability</div>
               </div>
 
               <div class="match-card" id="sim-match-card">
@@ -725,6 +683,7 @@
     </button>
   </aside>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>

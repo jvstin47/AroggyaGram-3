@@ -265,8 +265,107 @@
   const outLatency = document.getElementById('sim-latency');
   const outDirectives = document.getElementById('sim-directives-box');
   const outMatchCard = document.getElementById('sim-match-card');
-  const mapRouteLine = document.getElementById('map-route-line');
-  const mapPulseRing = document.getElementById('map-pulse-ring');
+  const mapReadout = document.getElementById('map-facility-readout');
+
+  // Real Leaflet + OSM Map (Kanjirappally Block, Kottayam)
+  let kanjiMap = null;
+  let routePolyline = null;
+  let patientPulse = null;
+
+  const COORDS = {
+    patient: [9.5569, 76.7867],
+    responder: [9.5612, 76.7815],
+    maryqueens: [9.5522, 76.8015],
+    chc: [9.5592, 76.7795],
+    chirakkadavu: [9.5485, 76.7755],
+    pharmacy: [9.5595, 76.7918]
+  };
+
+  function initLeafletMap() {
+    const mapEl = document.getElementById('kanji-leaflet-map');
+    if (!mapEl || typeof window.L === 'undefined' || kanjiMap) return;
+
+    const L = window.L;
+    kanjiMap = L.map(mapEl, {
+      center: [9.5562, 76.788],
+      zoom: 14,
+      zoomControl: false,
+      attributionControl: false,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18,
+      subdomains: 'abcd'
+    }).addTo(kanjiMap);
+
+    const makeIcon = (cls) =>
+      L.divIcon({
+        className: '',
+        html: `<div class="lf-pin ${cls}"></div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+    patientPulse = L.circle(COORDS.patient, {
+      radius: 260,
+      color: '#d62828',
+      fillColor: '#d62828',
+      fillOpacity: 0.14,
+      weight: 1.5
+    }).addTo(kanjiMap);
+
+    L.marker(COORDS.patient, { icon: makeIcon('lf-pin--patient') })
+      .addTo(kanjiMap)
+      .bindTooltip('Patient', { permanent: true, direction: 'right', offset: [8, 0], className: 'lf-label' });
+
+    const markers = [
+      {
+        coords: COORDS.maryqueens,
+        cls: 'lf-pin--hospital',
+        short: 'MaryQueens (1.8 km)',
+        info: 'MaryQueens Mission Hospital • 1.8 km • 24/7 Trauma & ICU'
+      },
+      {
+        coords: COORDS.chc,
+        cls: 'lf-pin--chc',
+        short: 'Kanjirappally CHC',
+        info: 'Kanjirappally General CHC • 2.4 km • Public Diagnostics & Pharmacy'
+      },
+      {
+        coords: COORDS.chirakkadavu,
+        cls: 'lf-pin--chc',
+        short: 'Chirakkadavu PHC',
+        info: 'Chirakkadavu PHC • 3.1 km • ASHA Coordination & Maternal Hub'
+      },
+      {
+        coords: COORDS.pharmacy,
+        cls: 'lf-pin--pharmacy',
+        short: "St. Dominic's 24/7",
+        info: "St. Dominic's 24/7 Pharmacy • 2.0 km • Nocturnal Insulin & BP Stock"
+      },
+      {
+        coords: COORDS.responder,
+        cls: 'lf-pin--responder',
+        short: 'Responder (1.1 km)',
+        info: 'Arjun Nair • 1.1 km • Verified First Responder (95/100 match)'
+      }
+    ];
+
+    markers.forEach((m) => {
+      const marker = L.marker(m.coords, { icon: makeIcon(m.cls) }).addTo(kanjiMap);
+      marker.bindTooltip(m.short, { direction: 'top', offset: [0, -8], className: 'lf-label' });
+      marker.on('click', () => {
+        if (mapReadout) mapReadout.textContent = m.info;
+      });
+    });
+
+    routePolyline = L.polyline([COORDS.patient, COORDS.maryqueens], {
+      color: '#d62828',
+      weight: 3,
+      dashArray: '6 5'
+    }).addTo(kanjiMap);
+  }
 
   // Exact SafetyEngine triggers from src/services/safety/safetyEngine.ts
   const CARDIAC_TRIGGERS = ['chest pain', 'crushing chest', 'heart attack', 'left arm', 'pressure in chest', 'tightness in chest', 'jaw pain'];
@@ -377,10 +476,13 @@
 
     // Update Map Route & Match Card
     if (isEmergency) {
-      mapRouteLine.setAttribute('d', 'M 180 95 L 275 55');
-      mapRouteLine.setAttribute('stroke', '#D62828');
-      mapPulseRing.setAttribute('fill', 'rgba(214, 40, 40, 0.16)');
-      mapPulseRing.setAttribute('stroke', 'rgba(214, 40, 40, 0.5)');
+      if (routePolyline) {
+        routePolyline.setLatLngs([COORDS.patient, COORDS.maryqueens]);
+        routePolyline.setStyle({ color: '#d62828' });
+      }
+      if (patientPulse) {
+        patientPulse.setStyle({ color: '#d62828', fillColor: '#d62828' });
+      }
       outMatchCard.innerHTML = `
         <div>
           <strong style="color:#D62828">🚨 108 Emergency Override</strong>
@@ -392,10 +494,13 @@
         </div>
       `;
     } else {
-      mapRouteLine.setAttribute('d', 'M 128 80 L 180 95');
-      mapRouteLine.setAttribute('stroke', '#2563EB');
-      mapPulseRing.setAttribute('fill', 'rgba(0, 84, 72, 0.12)');
-      mapPulseRing.setAttribute('stroke', 'rgba(0, 84, 72, 0.38)');
+      if (routePolyline) {
+        routePolyline.setLatLngs([COORDS.responder, COORDS.patient]);
+        routePolyline.setStyle({ color: '#2563eb' });
+      }
+      if (patientPulse) {
+        patientPulse.setStyle({ color: '#005448', fillColor: '#005448' });
+      }
       const distScore = 36;
       const skillScore = isDiabeticUrgent ? 30 : 25;
       const availScore = 15;
@@ -455,7 +560,8 @@
   runBtn.addEventListener('click', runPipelineWithLoading);
   [ctxAlone, ctxElderly, ctxMobility, simLang].forEach((el) => el.addEventListener('change', runPipelineWithLoading));
 
-  // Initialize with Cardiac Emergency scenario immediately (no loading delay on first paint)
+  // Initialize Leaflet map + Cardiac Emergency scenario immediately
+  initLeafletMap();
   evaluateSimulation();
 
   // 5. One-Time Forest-Quiet Web Animations Entrance (~1.6s)
@@ -653,21 +759,18 @@
     });
   }
 
-  // 10. Interactive Kanjirappally Map Pins
-  const mapPins = Array.from(document.querySelectorAll('.map-pin.is-interactive'));
-  const mapReadout = document.getElementById('map-facility-readout');
-  mapPins.forEach((pin) => {
-    const activatePin = () => {
-      mapPins.forEach((p) => p.classList.remove('is-active'));
-      pin.classList.add('is-active');
-      if (mapReadout) mapReadout.textContent = pin.getAttribute('data-facility') || '';
-    };
-    pin.addEventListener('click', activatePin);
-    pin.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        activatePin();
-      }
-    });
-  });
+  // 10. Ensure Leaflet map invalidates size when Slide 4 becomes visible
+  const slide4El = document.getElementById('slide-4');
+  if (slide4El) {
+    const mapResizeObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0] && entries[0].isIntersecting) {
+          if (!kanjiMap) initLeafletMap();
+          if (kanjiMap) kanjiMap.invalidateSize();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    mapResizeObserver.observe(slide4El);
+  }
 })();

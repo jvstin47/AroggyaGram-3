@@ -1208,11 +1208,55 @@ code {
   margin-bottom: 0.4rem;
 }
 
-.kanji-map__svg {
+.kanji-leaflet-map {
   width: 100%;
-  height: auto;
-  max-height: 126px;
-  display: block;
+  height: 146px;
+  border-radius: 12px;
+  border: 1px solid var(--border-sage);
+  background: #eaf0ea;
+  z-index: 1;
+}
+
+.lf-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.lf-pin--patient {
+  background: #d62828;
+  width: 16px;
+  height: 16px;
+}
+
+.lf-pin--responder {
+  background: #2563eb;
+}
+
+.lf-pin--hospital {
+  background: #2c3a22;
+}
+
+.lf-pin--chc {
+  background: #005448;
+}
+
+.lf-pin--pharmacy {
+  background: #7c3aed;
+}
+
+.leaflet-tooltip.lf-label {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-sage);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .match-card {
