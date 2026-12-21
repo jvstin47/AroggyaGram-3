@@ -1,5 +1,7 @@
 # AroggyaGram 3 — Interactive Web Pitch Deck & Live Triage Demo
 
+**Live Deployment:** [https://aroggyagram-3.vercel.app](https://aroggyagram-3.vercel.app)
+
 Self-contained, zero-dependency static web pitch deck and interactive Care-Case triage simulator for **AroggyaGram 3** (1st Place, ACM Vibefest 2026).
 
 ## Features

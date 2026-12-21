@@ -16,16 +16,20 @@
 
 <br/>
 
-<a href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.0-stable.apk">
-  <img src="https://img.shields.io/badge/⬇️_DOWNLOAD_STABLE_ANDROID_APK-Latest_v1.0.0-005448?style=for-the-badge&logo=android&logoColor=white" height="42" alt="Download Stable APK"/>
+<a href="https://aroggyagram-3.vercel.app">
+  <img src="https://img.shields.io/badge/🌐_LIVE_INTERACTIVE_PITCH_DECK_%26_TRIAGE_DEMO-aroggyagram--3.vercel.app-2C3A22?style=for-the-badge" height="42" alt="Live Interactive Pitch Deck & Triage Demo"/>
+</a>
+<a href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk">
+  <img src="https://img.shields.io/badge/⬇️_DOWNLOAD_ANDROID_APK-Latest_v1.0.4-005448?style=for-the-badge&logo=android&logoColor=white" height="42" alt="Download Android APK v1.0.4"/>
 </a>
 
 <p align="center">
-  <a href="#-download-and-install-apk">Direct APK Download</a> •
+  <a href="https://aroggyagram-3.vercel.app"><strong>🌐 Live Web Deck &amp; Simulator</strong></a> •
+  <a href="#-download-and-install-apk">Direct APK Download (v1.0.4)</a> •
   <a href="#-core-vision--paradigm-shift">Core Vision</a> •
   <a href="#-the-care-case-lifecycle">Care Case Architecture</a> •
   <a href="#-key-capabilities">Key Capabilities</a> •
-  <a href="#-pitch-deck--presentation">Pitch Deck (PPTX & PDF)</a> •
+  <a href="#-pitch-deck--presentation">Pitch Deck (Web, PPTX &amp; PDF)</a> •
   <a href="#-getting-started">Getting Started</a>
 </p>
 
@@ -228,8 +232,7 @@ Tests       7 passed (7)
 
 ## 📊 Pitch Deck & Presentation
 
-A cohesive 8-slide pitch deck designed in the signature warm-cream and deep-teal aesthetic of AroggyaGram is available directly in the repository:
-
+* 🌐 [**Live Interactive Web Pitch Deck & Triage Simulator**](https://aroggyagram-3.vercel.app) — Test `SafetyEngine` red-flag rules, `MatchingService` 100-pt scoring, and the 10-stage Care Case flow directly in-browser (`pitch-deck-web/`).
 * 📄 [**`AroggyaGram_Pitch_Deck.pdf`**](AroggyaGram_Pitch_Deck.pdf) — Ready for quick viewing, printing, or projection.
 * 📽️ [**`AroggyaGram_Pitch_Deck.pptx`**](AroggyaGram_Pitch_Deck.pptx) — Fully editable Microsoft PowerPoint presentation with native vector styling and app theme tokens.
 
