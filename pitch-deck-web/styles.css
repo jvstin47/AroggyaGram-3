@@ -57,6 +57,12 @@ code {
   font-weight: 700;
 }
 
+/* Focus-visible accessibility ring */
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
 /* Top Navigation */
 .top-nav {
   position: fixed;
@@ -281,9 +287,10 @@ code {
    ===================================================== */
 .slide--hero {
   background:
-    radial-gradient(circle at 12% 24%, rgba(169, 209, 142, 0.38), transparent 42%),
-    radial-gradient(circle at 88% 22%, rgba(169, 209, 142, 0.32), transparent 40%),
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.65), transparent 58%),
+    radial-gradient(ellipse 52% 48% at 10% 18%, rgba(169, 209, 142, 0.42), transparent 65%),
+    radial-gradient(ellipse 48% 52% at 92% 24%, rgba(154, 198, 128, 0.36), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 50% 45%, rgba(255, 255, 255, 0.78), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 80% 85%, rgba(169, 209, 142, 0.28), transparent 65%),
     var(--bg-sage);
   position: relative;
   overflow: hidden;
@@ -299,35 +306,35 @@ code {
 
 .fern-glow {
   position: absolute;
-  width: 420px;
-  height: 420px;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.55;
+  filter: blur(80px);
+  opacity: 0.48;
 }
 
 .fern-glow--left {
-  left: -120px;
-  bottom: -60px;
-  background: #c7dfb4;
+  left: -160px;
+  bottom: -100px;
+  background: radial-gradient(circle, #b9d9a0 0%, transparent 72%);
 }
 
 .fern-glow--right {
-  right: -120px;
-  top: 40px;
-  background: #cfe4be;
+  right: -150px;
+  top: 10px;
+  background: radial-gradient(circle, #c7e2b2 0%, transparent 72%);
 }
 
-.fern-silhouette {
-  position: absolute;
-  bottom: 0;
-  width: 280px;
-  height: auto;
-  opacity: 0.85;
+.fern-glow--center {
+  left: 50%;
+  top: 36%;
+  width: 640px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, transparent 72%);
+  filter: blur(50px);
+  opacity: 0.65;
 }
-
-.fern-silhouette--left { left: -20px; }
-.fern-silhouette--right { right: -20px; }
 
 .hero-stage {
   position: relative;
@@ -1514,10 +1521,9 @@ code {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Subtle Botanical Dot-Grid Texture on Content Slides */
-.slide:not(.slide--hero):not(.slide--closing) {
-  background-image: radial-gradient(rgba(44, 58, 34, 0.065) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Clean Tonal Surface Alternation (No distracting dot noise) */
+.slide:not(.slide--hero):not(.slide--closing):nth-child(odd) {
+  background-color: var(--bg-sage);
 }
 
 /* Ambient Gentle Botanical Drift */
@@ -1904,12 +1910,11 @@ textarea {
   }
 
   .arch-pipeline {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .arch-arrow {
-    transform: rotate(90deg);
-    padding: 0.15rem 0;
+    display: none;
   }
 }
 
@@ -1930,7 +1935,8 @@ textarea {
   .facility-grid,
   .bench-strip,
   .closing-grid,
-  .sim-metrics-row {
+  .sim-metrics-row,
+  .arch-pipeline {
     grid-template-columns: 1fr;
   }
 

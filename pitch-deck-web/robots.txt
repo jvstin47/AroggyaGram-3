@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aroggyagram-3.vercel.app/sitemap.xml
