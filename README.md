@@ -7,7 +7,7 @@
 
 **Turning unstructured human needs into coordinated real-world healthcare action.**
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0--stable-005448?style=for-the-badge&logo=android)](https://github.com/jvstin47/AroggyaGram-3/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/Release-v1.0.2--latest-005448?style=for-the-badge&logo=android)](https://github.com/jvstin47/AroggyaGram-3/releases/tag/v1.0.2)
 [![React](https://img.shields.io/badge/React_19-TypeScript-20232A?style=for-the-badge&logo=react)](https://react.dev/)
 [![Capacitor](https://img.shields.io/badge/Capacitor_6-Android_14-119EFF?style=for-the-badge&logo=capacitor)](https://capacitorjs.com/)
 [![Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-8E75B2?style=for-the-badge&logo=google)](https://deepmind.google/technologies/gemini/)
@@ -41,12 +41,12 @@
 
 You can download and test the compiled native Android APK directly on any Android phone (Android 8.0+ / API 26 to Android 15):
 
-* **Direct Repository Download (Immediate)**: [**`AroggyaGram-v1.0.0-stable.apk`**](https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.0-stable.apk)
-* **GitHub Release Page**: [View Release v1.0.0](https://github.com/jvstin47/AroggyaGram-3/releases/tag/v1.0.0)
+* **Direct Repository Download (Immediate)**: [**`AroggyaGram-v1.0.4.apk`**](https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk)
+* **GitHub Release Page**: [View Release v1.0.2](https://github.com/jvstin47/AroggyaGram-3/releases/tag/v1.0.2)
 
 ### Installation via ADB (Fastest for Developers)
 ```bash
-adb install -r AroggyaGram-v1.0.0-stable.apk
+adb install -r AroggyaGram-v1.0.4.apk
 adb shell am start -n org.aroggyagram.app/org.aroggyagram.app.MainActivity
 ```
 
