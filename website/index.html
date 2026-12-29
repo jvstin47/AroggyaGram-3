@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AroggyaGram 3: Intelligent Community Health-Response Network</title>
+  <title>AroggyaGram 3: Community Health-Response Network</title>
   <meta
     name="description"
-    content="Turning unstructured human needs into coordinated real-world healthcare action. Multilingual voice triage, deterministic 108 safety override, and Android APK v1.0.4."
+    content="Voice-first health triage, 108 emergency override, and verified local responder dispatch for rural communities."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AroggyaGram 3: Intelligent Community Health-Response Network" />
+  <meta property="og:title" content="AroggyaGram 3: Community Health-Response Network" />
   <meta
     property="og:description"
-    content="Community health-response platform with deterministic 108 safety guardrails, 100-point explainable matching, and native Android packaging."
+    content="Speak or type a health need. Hard-coded safety rules catch emergencies first; stable requests match to nearby verified helpers."
   />
   <meta property="og:image" content="./assets/logo.jpg" />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
@@ -79,11 +79,10 @@
     <section class="hero">
       <div class="container">
         <span class="eyebrow">1st Place, ACM Vibefest 2026 | Android APK v1.0.4</span>
-        <h1>Turning unstructured human needs into coordinated real-world healthcare action.</h1>
+        <h1>Turning everyday health needs into coordinated local action.</h1>
         <p class="lead">
-          AroggyaGram 3 replaces disconnected symptom chatbots and generic errand boards with a structured
-          <strong>Care Case</strong> system. It listens in everyday speech, checks hard-coded clinical red flags
-          first, and connects stable requests to nearby verified responders.
+          Speak or type what is wrong in Malayalam, Hindi, or English. Hard-coded safety rules catch emergencies
+          immediately, while routine needs match to a verified neighbor nearby.
         </p>
 
         <div class="btn-row">
@@ -108,18 +107,18 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub Repository
+            GitHub
           </a>
         </div>
 
         <div class="safety-panel" aria-labelledby="safety-toggle-heading">
           <div class="safety-panel__head">
             <div>
-              <h2 id="safety-toggle-heading" style="margin-bottom: 4px; font-size: 1.25rem;">
-                Interactive Safety Path Check
+              <h2 id="safety-toggle-heading" style="margin-bottom: 4px; font-size: 1.2rem;">
+                How routing decides: Care Case vs 108 Emergency
               </h2>
               <p class="muted" style="margin: 0; font-size: 0.9rem;">
-                Switch between a routine community request and an acute medical red flag to see how routing changes.
+                Tap a mode to see why acute emergencies never go to volunteers.
               </p>
             </div>
             <div class="segmented" role="group" aria-label="Safety path mode">
@@ -148,109 +147,150 @@
 
     <section class="section section--alt">
       <div class="container">
-        <h2>Who asks for help, and who responds</h2>
-        <p class="lead" style="margin-bottom: 24px;">
-          Built around rural panchayat realities in Kerala where pharmacies, clinics, and ambulances can be 10 to 40 km apart.
+        <h2>Inside the Android app</h2>
+        <p class="lead">
+          Real screenshots captured on physical Android hardware. Tap any screen to inspect it full-size.
         </p>
-        <div class="grid-2">
-          <article class="card">
-            <span class="card__tag">Residents &amp; Caregivers</span>
-            <h3>Voice-first intake without medical jargon</h3>
-            <p>
-              Citizens or family members speak or type naturally in Malayalam, Hindi, Tamil, Bengali, or English.
-              The Situation Engine extracts age, living arrangement, chronic conditions, and mobility constraints.
-            </p>
-          </article>
-          <article class="card">
-            <span class="card__tag">Verified Responders &amp; 108</span>
-            <h3>Scoped neighbor logistics or immediate emergency escalation</h3>
-            <p>
-              Verified community volunteers only handle scoped non-clinical tasks such as medicine refills or clinic
-              escorts. Acute cardiac, stroke, respiratory, or trauma symptoms bypass volunteers straight to 108.
-            </p>
-          </article>
+
+        <div class="screen-grid">
+          <button
+            type="button"
+            class="screen-card"
+            data-lightbox-src="./assets/screenshots/home.jpg"
+            data-lightbox-caption="Home Screen: One-tap voice intake, pending medicines, nearby clinics, and persistent SOS button."
+          >
+            <div class="screen-card__frame">
+              <img src="./assets/screenshots/home.jpg" alt="AroggyaGram Home screen" loading="lazy" />
+            </div>
+            <h3>Home &amp; Quick Intake</h3>
+            <p>Voice/text intake, medication status, nearby clinics, and always-visible SOS.</p>
+          </button>
+
+          <button
+            type="button"
+            class="screen-card"
+            data-lightbox-src="./assets/screenshots/consult.jpg"
+            data-lightbox-caption="Ask Aroggya: Multilingual voice and text clinical triage powered by Gemini Flash and safety rules."
+          >
+            <div class="screen-card__frame">
+              <img src="./assets/screenshots/consult.jpg" alt="Ask Aroggya AI consultation screen" loading="lazy" />
+            </div>
+            <h3>Ask Aroggya (Voice &amp; AI)</h3>
+            <p>Speak or type symptoms in Malayalam, Hindi, or English for instant triage.</p>
+          </button>
+
+          <button
+            type="button"
+            class="screen-card"
+            data-lightbox-src="./assets/screenshots/mission-control.jpg"
+            data-lightbox-caption="Care Case Mission Control: Vulnerability index, clinical risk badge, and immediate need summary."
+          >
+            <div class="screen-card__frame">
+              <img src="./assets/screenshots/mission-control.jpg" alt="Care Case Mission Control screen" loading="lazy" />
+            </div>
+            <h3>Care Case Mission Control</h3>
+            <p>Shows who needs help, their vulnerability score (0 to 100), and risk level.</p>
+          </button>
+
+          <button
+            type="button"
+            class="screen-card"
+            data-lightbox-src="./assets/screenshots/cases.jpg"
+            data-lightbox-caption="Care Network Cases: Live list of active refills and transport requests with responder assignments."
+          >
+            <div class="screen-card__frame">
+              <img src="./assets/screenshots/cases.jpg" alt="Care Network Cases list" loading="lazy" />
+            </div>
+            <h3>Active Care Cases</h3>
+            <p>Tracks open medicine refills and assisted transport with assigned responders.</p>
+          </button>
+
+          <button
+            type="button"
+            class="screen-card"
+            data-lightbox-src="./assets/screenshots/clinics.jpg"
+            data-lightbox-caption="Healthcare Facilities: Verified Kanjirappally PHCs, CHCs, and hospitals with OPD hours and 1-tap directions."
+          >
+            <div class="screen-card__frame">
+              <img src="./assets/screenshots/clinics.jpg" alt="Healthcare Facilities directory" loading="lazy" />
+            </div>
+            <h3>Nearby Clinics &amp; PHCs</h3>
+            <p>Real Kanjirappally hospitals and PHCs with OPD timings, beds, and 1-tap call.</p>
+          </button>
+
+          <button
+            type="button"
+            class="screen-card"
+            data-lightbox-src="./assets/screenshots/meds-malayalam.jpg"
+            data-lightbox-caption="Malayalam Medications: Native Malayalam schedule, adherence tracker, and mealtime dosage reminders."
+          >
+            <div class="screen-card__frame">
+              <img src="./assets/screenshots/meds-malayalam.jpg" alt="Malayalam medication tracker" loading="lazy" />
+            </div>
+            <h3>Malayalam Support</h3>
+            <p>Full regional language UI for daily medicine schedules and reminders.</p>
+          </button>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2>Three steps from intake to follow-up</h2>
+        <h2>Why it is built differently</h2>
         <div class="grid-3" style="margin-top: 20px;">
           <article class="card">
-            <span class="card__tag">01. Understand &amp; Guard</span>
-            <h3>Deterministic SafetyEngine</h3>
+            <span class="card__tag">01. Safety First</span>
+            <h3>Hard-coded 108 rules</h3>
             <p>
-              Hard-coded clinical red-flag checks run alongside Gemini Flash so life-threatening symptoms never rely
-              solely on generative AI output.
+              Chest pain, stroke signs, or severe breathing trouble trigger 108 immediately, without waiting on AI.
             </p>
           </article>
           <article class="card">
-            <span class="card__tag">02. Match &amp; Explain</span>
-            <h3>5-Factor Scoring</h3>
+            <span class="card__tag">02. Clear Matching</span>
+            <h3>Explained responder score</h3>
             <p>
-              Cleared cases are scored across proximity (40%), verified skills (25%), availability (15%), language (10%),
-              and reliability (10%) with an audit explanation.
+              Matches rank distance, skills, availability, language, and reliability so dispatch is never a black box.
             </p>
           </article>
           <article class="card">
-            <span class="card__tag">03. Deliver &amp; Verify</span>
-            <h3>Closed-Loop Follow-Up</h3>
+            <span class="card__tag">03. Phone Friendly</span>
+            <h3>Thermal &amp; battery aware</h3>
             <p>
-              Every Care Case tracks delivery on ground and closes only after a post-care check confirms symptom relief
-              or medication receipt.
+              Native Android monitoring (Droid-Dex) slows background polling and heavy UI when the phone gets warm.
             </p>
           </article>
         </div>
         <div class="btn-row">
-          <a class="btn btn--secondary" href="./how-it-works/">Read full technical breakdown</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <div class="grid-2" style="align-items: center;">
-          <div>
-            <span class="eyebrow">Verified Recognition</span>
-            <h2>1st Place at ACM Vibefest 2026</h2>
-            <p class="lead">
-              Demonstrated working end-to-end Care Case triage, deterministic 108 safety bypass, and the compiled
-              Capacitor Android build.
-            </p>
-            <div class="btn-row">
-              <a class="btn btn--primary" href="./achievements/">View Achievements Gallery</a>
-            </div>
-          </div>
-          <div class="status-strip" style="grid-template-columns: 1fr;">
-            <div class="status-pill-card">
-              <span class="status-dot">Working today</span>
-              <p class="muted" style="margin: 0; font-size: 0.92rem;">
-                Android APK v1.0.4 (with Droid-Dex thermal/battery adaptation), 7/7 Vitest safety tests, and the browser triage simulator.
-              </p>
-            </div>
-            <div class="status-pill-card">
-              <span class="status-dot status-dot--sim">Simulated in demo</span>
-              <p class="muted" style="margin: 0; font-size: 0.92rem;">
-                Community load simulator, sample Kanjirappally scenarios, and offline fallback cache when no API keys are set.
-              </p>
-            </div>
-            <div class="status-pill-card">
-              <span class="status-dot status-dot--plan">Planned</span>
-              <p class="muted" style="margin: 0; font-size: 0.92rem;">
-                Live ASHA panchayat field pilot, verified volunteer onboarding, and direct clinic/108 CAD integration.
-              </p>
-            </div>
-          </div>
+          <a class="btn btn--secondary" href="./how-it-works/">How it works in detail</a>
+          <a class="btn btn--secondary" href="./status/">See what works vs planned</a>
         </div>
       </div>
     </section>
   </main>
 
+  <div
+    id="photo-lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="lightbox__dialog">
+      <div class="lightbox__head">
+        <strong id="lightbox-caption">App screenshot</strong>
+        <button id="lightbox-close" type="button" class="btn btn--secondary" style="padding: 6px 12px;">
+          Close
+        </button>
+      </div>
+      <img id="lightbox-img" class="lightbox__img" src="" alt="" />
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div>
-        <strong>AroggyaGram 3</strong>: Open-source MIT project. Advisory triage only, not a replacement for certified clinical care.
+        <strong>AroggyaGram 3</strong>: Open-source MIT project. Advisory triage only, not a replacement for clinical care.
       </div>
       <div class="footer-links">
         <a href="./how-it-works/">How it works</a>

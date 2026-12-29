@@ -119,6 +119,15 @@
         closeLightbox();
       }
     });
+
+    document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        openLightbox(
+          trigger.getAttribute('data-lightbox-src'),
+          trigger.getAttribute('data-lightbox-caption') || ''
+        );
+      });
+    });
   }
 
   if (achievementsContainer && Array.isArray(window.ACHIEVEMENTS)) {

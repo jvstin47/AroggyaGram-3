@@ -617,6 +617,61 @@ tr:last-child td {
   color: var(--muted);
 }
 
+/* App Screenshot Showcase Grid */
+.screen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.screen-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.screen-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+}
+
+.screen-card__frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.screen-card__frame img {
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.screen-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.screen-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
 .lightbox {
   position: fixed;
   inset: 0;
@@ -703,6 +758,7 @@ tr:last-child td {
 
   .grid-2,
   .grid-3,
+  .screen-grid,
   .status-strip {
     grid-template-columns: 1fr;
   }
