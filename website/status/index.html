@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Status | AroggyaGram 3</title>
+  <meta
+    name="description"
+    content="Honest breakdown of what is working today, what is simulated in the demo, and what is planned for field deployment."
+  />
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../">
+        <img class="brand__logo" src="../assets/logo.jpg" alt="AroggyaGram 3 logo" />
+        <span>AroggyaGram 3</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="../how-it-works/">How it works</a>
+        <a class="nav-link" href="../achievements/">Achievements</a>
+        <a class="nav-link" href="./" aria-current="page">Status</a>
+        <a
+          class="nav-cta"
+          href="https://aroggyagram-3.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Live Triage Demo
+        </a>
+      </nav>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        Menu
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+      <a class="nav-link" href="../">Home</a>
+      <a class="nav-link" href="../how-it-works/">How it works</a>
+      <a class="nav-link" href="../achievements/">Achievements</a>
+      <a class="nav-link" href="./" aria-current="page">Status</a>
+      <a
+        class="nav-link"
+        href="https://aroggyagram-3.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Live Triage Demo
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Transparency &amp; Readiness</span>
+        <h1>Project Status</h1>
+        <p class="lead">
+          An honest separation between compiled software you can run today, demonstration simulators, and upcoming
+          field-pilot work.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="grid-3">
+          <article class="card">
+            <span class="status-dot">Working today</span>
+            <h3>Built &amp; verified in repo</h3>
+            <ul style="margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem;">
+              <li>Compiled Android APK v1.0.4 (5.63 MB) tested on physical Redmi Note 14 5G hardware.</li>
+              <li>Native <code>AroggyaDexPlugin</code> thermal headroom, battery, and polling adaptation.</li>
+              <li>7/7 Vitest automated tests passing across SafetyEngine and Care Case orchestration.</li>
+              <li>Live browser triage simulator on Vercel (<code>aroggyagram-3.vercel.app</code>).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="status-dot status-dot--sim">Simulated in demo</span>
+            <h3>Interactive testbed features</h3>
+            <ul style="margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem;">
+              <li>Community Response Network load simulator (5 to 100 volunteers, weather/night constraints).</li>
+              <li>Sample Kanjirappally community scenarios when running without live Supabase or Gemini keys.</li>
+              <li>Offline fallback cache for zero-key local evaluation.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="status-dot status-dot--plan">Planned / concept</span>
+            <h3>Next field milestones</h3>
+            <ul style="margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem;">
+              <li>ASHA worker beta cohort and 4-panchayat field pilot in Kottayam district.</li>
+              <li>Verified volunteer KYC onboarding and credential review workflow.</li>
+              <li>Direct clinic intake integration, ABDM Health ID linking, and 108 CAD webhook.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <span class="eyebrow eyebrow--alert">Clinical &amp; Safety Notice</span>
+          <h2>Advisory triage only</h2>
+          <p>
+            AroggyaGram 3 is a community assistance and preliminary triage system. AI symptom guidance is advisory and
+            educational only and does not replace certified medical diagnosis or emergency care. In acute medical
+            emergencies, users are routed directly to 108 / 112 emergency services.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div><strong>AroggyaGram 3</strong>: Open-source MIT project.</div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../how-it-works/">How it works</a>
+        <a href="../achievements/">Achievements</a>
+        <a href="https://github.com/jvstin47/AroggyaGram-3" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>

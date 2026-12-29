@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AroggyaGram 3: Intelligent Community Health-Response Network</title>
+  <meta
+    name="description"
+    content="Turning unstructured human needs into coordinated real-world healthcare action. Multilingual voice triage, deterministic 108 safety override, and Android APK v1.0.4."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AroggyaGram 3: Intelligent Community Health-Response Network" />
+  <meta
+    property="og:description"
+    content="Community health-response platform with deterministic 108 safety guardrails, 100-point explainable matching, and native Android packaging."
+  />
+  <meta property="og:image" content="./assets/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./">
+        <img class="brand__logo" src="./assets/logo.jpg" alt="AroggyaGram 3 logo" />
+        <span>AroggyaGram 3</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="./" aria-current="page">Home</a>
+        <a class="nav-link" href="./how-it-works/">How it works</a>
+        <a class="nav-link" href="./achievements/">Achievements</a>
+        <a class="nav-link" href="./status/">Status</a>
+        <a
+          class="nav-cta"
+          href="https://aroggyagram-3.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Live Triage Demo
+        </a>
+      </nav>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        Menu
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+      <a class="nav-link" href="./" aria-current="page">Home</a>
+      <a class="nav-link" href="./how-it-works/">How it works</a>
+      <a class="nav-link" href="./achievements/">Achievements</a>
+      <a class="nav-link" href="./status/">Status</a>
+      <a
+        class="nav-link"
+        href="https://aroggyagram-3.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Live Triage Demo
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">1st Place, ACM Vibefest 2026 | Android APK v1.0.4</span>
+        <h1>Turning unstructured human needs into coordinated real-world healthcare action.</h1>
+        <p class="lead">
+          AroggyaGram 3 replaces disconnected symptom chatbots and generic errand boards with a structured
+          <strong>Care Case</strong> system. It listens in everyday speech, checks hard-coded clinical red flags
+          first, and connects stable requests to nearby verified responders.
+        </p>
+
+        <div class="btn-row">
+          <a
+            class="btn btn--primary"
+            href="https://aroggyagram-3.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Try Live Triage Demo
+          </a>
+          <a
+            class="btn btn--secondary"
+            href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk"
+            download
+          >
+            Download Android APK (v1.0.4)
+          </a>
+          <a
+            class="btn btn--secondary"
+            href="https://github.com/jvstin47/AroggyaGram-3"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repository
+          </a>
+        </div>
+
+        <div class="safety-panel" aria-labelledby="safety-toggle-heading">
+          <div class="safety-panel__head">
+            <div>
+              <h2 id="safety-toggle-heading" style="margin-bottom: 4px; font-size: 1.25rem;">
+                Interactive Safety Path Check
+              </h2>
+              <p class="muted" style="margin: 0; font-size: 0.9rem;">
+                Switch between a routine community request and an acute medical red flag to see how routing changes.
+              </p>
+            </div>
+            <div class="segmented" role="group" aria-label="Safety path mode">
+              <button
+                type="button"
+                class="segmented__btn is-active"
+                data-safety-mode="routine"
+                aria-pressed="true"
+              >
+                Routine Request
+              </button>
+              <button
+                type="button"
+                class="segmented__btn segmented__btn--alert"
+                data-safety-mode="emergency"
+                aria-pressed="false"
+              >
+                108 Red-Flag Override
+              </button>
+            </div>
+          </div>
+          <div id="safety-path-box" class="safety-box" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Who asks for help, and who responds</h2>
+        <p class="lead" style="margin-bottom: 24px;">
+          Built around rural panchayat realities in Kerala where pharmacies, clinics, and ambulances can be 10 to 40 km apart.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <span class="card__tag">Residents &amp; Caregivers</span>
+            <h3>Voice-first intake without medical jargon</h3>
+            <p>
+              Citizens or family members speak or type naturally in Malayalam, Hindi, Tamil, Bengali, or English.
+              The Situation Engine extracts age, living arrangement, chronic conditions, and mobility constraints.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">Verified Responders &amp; 108</span>
+            <h3>Scoped neighbor logistics or immediate emergency escalation</h3>
+            <p>
+              Verified community volunteers only handle scoped non-clinical tasks such as medicine refills or clinic
+              escorts. Acute cardiac, stroke, respiratory, or trauma symptoms bypass volunteers straight to 108.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Three steps from intake to follow-up</h2>
+        <div class="grid-3" style="margin-top: 20px;">
+          <article class="card">
+            <span class="card__tag">01. Understand &amp; Guard</span>
+            <h3>Deterministic SafetyEngine</h3>
+            <p>
+              Hard-coded clinical red-flag checks run alongside Gemini Flash so life-threatening symptoms never rely
+              solely on generative AI output.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">02. Match &amp; Explain</span>
+            <h3>5-Factor Scoring</h3>
+            <p>
+              Cleared cases are scored across proximity (40%), verified skills (25%), availability (15%), language (10%),
+              and reliability (10%) with an audit explanation.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">03. Deliver &amp; Verify</span>
+            <h3>Closed-Loop Follow-Up</h3>
+            <p>
+              Every Care Case tracks delivery on ground and closes only after a post-care check confirms symptom relief
+              or medication receipt.
+            </p>
+          </article>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href="./how-it-works/">Read full technical breakdown</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div>
+            <span class="eyebrow">Verified Recognition</span>
+            <h2>1st Place at ACM Vibefest 2026</h2>
+            <p class="lead">
+              Demonstrated working end-to-end Care Case triage, deterministic 108 safety bypass, and the compiled
+              Capacitor Android build.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="./achievements/">View Achievements Gallery</a>
+            </div>
+          </div>
+          <div class="status-strip" style="grid-template-columns: 1fr;">
+            <div class="status-pill-card">
+              <span class="status-dot">Working today</span>
+              <p class="muted" style="margin: 0; font-size: 0.92rem;">
+                Android APK v1.0.4 (with Droid-Dex thermal/battery adaptation), 7/7 Vitest safety tests, and the browser triage simulator.
+              </p>
+            </div>
+            <div class="status-pill-card">
+              <span class="status-dot status-dot--sim">Simulated in demo</span>
+              <p class="muted" style="margin: 0; font-size: 0.92rem;">
+                Community load simulator, sample Kanjirappally scenarios, and offline fallback cache when no API keys are set.
+              </p>
+            </div>
+            <div class="status-pill-card">
+              <span class="status-dot status-dot--plan">Planned</span>
+              <p class="muted" style="margin: 0; font-size: 0.92rem;">
+                Live ASHA panchayat field pilot, verified volunteer onboarding, and direct clinic/108 CAD integration.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>AroggyaGram 3</strong>: Open-source MIT project. Advisory triage only, not a replacement for certified clinical care.
+      </div>
+      <div class="footer-links">
+        <a href="./how-it-works/">How it works</a>
+        <a href="./achievements/">Achievements</a>
+        <a href="./status/">Status</a>
+        <a href="https://github.com/jvstin47/AroggyaGram-3" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

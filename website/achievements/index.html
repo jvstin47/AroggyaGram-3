@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievements &amp; Events | AroggyaGram 3</title>
+  <meta
+    name="description"
+    content="Competitions, awards, stage demos, and milestones for AroggyaGram 3."
+  />
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../">
+        <img class="brand__logo" src="../assets/logo.jpg" alt="AroggyaGram 3 logo" />
+        <span>AroggyaGram 3</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="../how-it-works/">How it works</a>
+        <a class="nav-link" href="./" aria-current="page">Achievements</a>
+        <a class="nav-link" href="../status/">Status</a>
+        <a
+          class="nav-cta"
+          href="https://aroggyagram-3.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Live Triage Demo
+        </a>
+      </nav>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        Menu
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+      <a class="nav-link" href="../">Home</a>
+      <a class="nav-link" href="../how-it-works/">How it works</a>
+      <a class="nav-link" href="./" aria-current="page">Achievements</a>
+      <a class="nav-link" href="../status/">Status</a>
+      <a
+        class="nav-link"
+        href="https://aroggyagram-3.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Live Triage Demo
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Competitions &amp; Milestones</span>
+        <h1>Achievements</h1>
+        <p class="lead">
+          Verified competition results, stage demos, and photos. New events are added directly in
+          <code>achievements/achievements-data.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div id="achievements-list" class="achievements-list" aria-live="polite">
+          <noscript>
+            <article class="achievement-card">
+              <div class="achievement-card__meta">
+                <span class="badge">1st Place</span>
+                <span>ACM Vibefest 2026 | Kerala, India</span>
+              </div>
+              <h2>AroggyaGram 3: Intelligent Community Health-Response Network</h2>
+              <p>
+                Built and demonstrated Care Case triage, deterministic 108 emergency override, 100-point responder
+                matching, and native Capacitor Android APK.
+              </p>
+            </article>
+          </noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div
+    id="photo-lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="lightbox__dialog">
+      <div class="lightbox__head">
+        <strong id="lightbox-caption">Achievement photo</strong>
+        <button id="lightbox-close" type="button" class="btn btn--secondary" style="padding: 6px 12px;">
+          Close
+        </button>
+      </div>
+      <img id="lightbox-img" class="lightbox__img" src="" alt="" />
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div><strong>AroggyaGram 3</strong>: Open-source MIT project.</div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../how-it-works/">How it works</a>
+        <a href="../status/">Status</a>
+        <a href="https://github.com/jvstin47/AroggyaGram-3" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./achievements-data.js" defer></script>
+  <script src="../script.js" defer></script>
+</body>
+</html>

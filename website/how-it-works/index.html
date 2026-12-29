@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works | AroggyaGram 3</title>
+  <meta
+    name="description"
+    content="Technical breakdown of AroggyaGram 3: 10-stage Care Case state machine, deterministic SafetyEngine rules, 5-factor MatchingService, and Droid-Dex thermal adaptation."
+  />
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../">
+        <img class="brand__logo" src="../assets/logo.jpg" alt="AroggyaGram 3 logo" />
+        <span>AroggyaGram 3</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="./" aria-current="page">How it works</a>
+        <a class="nav-link" href="../achievements/">Achievements</a>
+        <a class="nav-link" href="../status/">Status</a>
+        <a
+          class="nav-cta"
+          href="https://aroggyagram-3.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Live Triage Demo
+        </a>
+      </nav>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        Menu
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+      <a class="nav-link" href="../">Home</a>
+      <a class="nav-link" href="./" aria-current="page">How it works</a>
+      <a class="nav-link" href="../achievements/">Achievements</a>
+      <a class="nav-link" href="../status/">Status</a>
+      <a
+        class="nav-link"
+        href="https://aroggyagram-3.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Live Triage Demo
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">System Architecture</span>
+        <h1>How AroggyaGram 3 coordinates care safely</h1>
+        <p class="lead">
+          Every community health request is modeled as a deterministic <strong>Care Case</strong> with explicit
+          safety gates, explainable responder scoring, and thermal-aware mobile execution.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>10-Stage Care Case State Machine</h2>
+        <p class="lead" style="margin-bottom: 20px;">
+          Requests move through audited states so nothing is lost between intake, dispatch, delivery, and follow-up.
+        </p>
+        <div class="state-flow" aria-label="Care Case states">
+          <span class="state-node">DRAFT</span>
+          <span>-&gt;</span>
+          <span class="state-node">ANALYZING</span>
+          <span>-&gt;</span>
+          <span class="state-node">ASSESSED</span>
+          <span>-&gt;</span>
+          <span class="state-node">ACTION_REQUIRED</span>
+          <span>-&gt;</span>
+          <span class="state-node">MATCHING</span>
+          <span>-&gt;</span>
+          <span class="state-node">ASSIGNED</span>
+          <span>-&gt;</span>
+          <span class="state-node">IN_PROGRESS</span>
+          <span>-&gt;</span>
+          <span class="state-node">COMPLETED</span>
+          <span>-&gt;</span>
+          <span class="state-node">FOLLOW_UP</span>
+          <span>-&gt;</span>
+          <span class="state-node">RESOLVED</span>
+          <span class="state-node state-node--alert">ESCALATED (108 Bypass)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Deterministic Red-Flag Guardrails (SafetyEngine)</h2>
+        <p class="lead" style="margin-bottom: 20px;">
+          Hard-coded clinical rules execute before or parallel to Gemini Flash. If any acute trigger matches, volunteer
+          matching is blocked and 108 emergency dispatch is triggered immediately.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <span class="card__tag">Acute Red-Flag Categories</span>
+            <h3>Zero AI hallucination risk on emergencies</h3>
+            <p>
+              Covers cardiac symptoms (chest pain, pressure, jaw/left-arm radiation), neurological FAST stroke signs
+              (facial droop, slurred speech, syncope), respiratory distress, major trauma/falls, and toxic ingestion.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">Vulnerability Modifiers</span>
+            <h3>Context-aware risk weighting</h3>
+            <p>
+              Adjusts urgency when a person lives alone (+25), is aged 70+ (+20), has impaired mobility (+25), or
+              reports missed insulin or hypertensive warning symptoms.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>5-Factor Explainable Matching</h2>
+        <p class="lead" style="margin-bottom: 20px;">
+          Instead of a blind distance radius, each candidate responder receives a transparent breakdown explaining why
+          they were matched.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Weight</th>
+                <th>What It Evaluates</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Proximity</strong></td>
+                <td>40%</td>
+                <td>Geospatial distance between responder and patient within service radius</td>
+              </tr>
+              <tr>
+                <td><strong>Verified Skills</strong></td>
+                <td>25%</td>
+                <td>Certified First Responder, wheelchair assist, or two-wheeler access</td>
+              </tr>
+              <tr>
+                <td><strong>Availability</strong></td>
+                <td>15%</td>
+                <td>Real-time online status and current active task load</td>
+              </tr>
+              <tr>
+                <td><strong>Language Match</strong></td>
+                <td>10%</td>
+                <td>Native dialect compatibility (Malayalam, Hindi, Tamil, Bengali, English)</td>
+              </tr>
+              <tr>
+                <td><strong>Historical Reliability</strong></td>
+                <td>10%</td>
+                <td>Completed task history and community reliability score</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Rural Kerala Constraints &amp; Mobile Engineering</h2>
+        <div class="grid-3" style="margin-top: 20px;">
+          <article class="card">
+            <span class="card__tag">Voice-First Intake</span>
+            <h3>5 Regional Languages</h3>
+            <p>
+              Capacitor native speech recognition lets residents speak naturally in Malayalam, Hindi, Tamil, Bengali, or
+              English without typing clinical terms.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">Thermal &amp; Battery (v1.0.4)</span>
+            <h3>AroggyaDexPlugin</h3>
+            <p>
+              Native Android plugin reads thermal headroom, battery, and network state to relax polling intervals,
+              shed heavy CSS transitions, and downshift Gemini 3.6 to 2.5 Flash under heat.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__tag">Kanjirappally Grounding</span>
+            <h3>Leaflet + Supabase</h3>
+            <p>
+              Maps local facilities (MaryQueens Mission, Kanjirappally CHC, Chirakkadavu PHC, St. Dominic's 24/7
+              Pharmacy) with Supabase PostgreSQL RLS and offline cache fallback.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div><strong>AroggyaGram 3</strong>: Open-source MIT project.</div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../achievements/">Achievements</a>
+        <a href="../status/">Status</a>
+        <a href="https://github.com/jvstin47/AroggyaGram-3" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "AroggyaGram 3",
+  "short_name": "AroggyaGram",
+  "description": "Intelligent Community Health-Response Network",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F9F7",
+  "theme_color": "#005448",
+  "icons": [
+    {
+      "src": "./assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

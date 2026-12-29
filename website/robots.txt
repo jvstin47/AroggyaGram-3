@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jvstin47.github.io/AroggyaGram-3/sitemap.xml
