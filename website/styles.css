@@ -1513,7 +1513,7 @@ tr:last-child td { border-bottom: none; }
     padding: 3px;
   }
   .lab-nav::-webkit-scrollbar { display: none; }
-  .lab-nav a { border-radius: 18px; min-height: 38px; padding-inline: 11px; font-size: 12px; }
+  .lab-nav a { border-radius: 18px; min-height: 36px; padding-inline: 8px; font-size: 11px; }
   .lab-intro { top: 118px; right: var(--lab-gutter); }
   .lab-intro h1 { max-width: 14ch; margin-top: 0; font-size: clamp(36px, 10.5vw, 54px); line-height: 0.95; }
   .lab-intro h1 span { white-space: normal; display: inline; }

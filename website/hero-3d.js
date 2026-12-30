@@ -1545,6 +1545,7 @@ function setupDeviceOptimizedInteractions() {
     strip.addEventListener('wheel', () => pause(3500), { passive: true });
 
     let lastTick = performance.now();
+    let floatScroll = strip.scrollLeft;
     const stepStrip = (now) => {
       const dt = Math.min(0.05, (now - lastTick) / 1000);
       lastTick = now;
@@ -1553,9 +1554,18 @@ function setupDeviceOptimizedInteractions() {
         if (maxScroll > 12) {
           const rect = strip.getBoundingClientRect();
           if (rect.bottom > 0 && rect.top < window.innerHeight) {
-            strip.scrollLeft += dir * 28 * dt;
-            if (strip.scrollLeft >= maxScroll - 1) dir = -1;
-            else if (strip.scrollLeft <= 1) dir = 1;
+            if (Math.abs(strip.scrollLeft - floatScroll) > 3) {
+              floatScroll = strip.scrollLeft;
+            }
+            floatScroll += dir * 34 * dt;
+            if (floatScroll >= maxScroll) {
+              floatScroll = maxScroll;
+              dir = -1;
+            } else if (floatScroll <= 0) {
+              floatScroll = 0;
+              dir = 1;
+            }
+            strip.scrollLeft = floatScroll;
           }
         }
       }
