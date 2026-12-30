@@ -1814,9 +1814,8 @@ function setupDeviceOptimizedInteractions() {
         scrollWheelZoom: false
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        maxZoom: 18,
-        subdomains: 'abcd'
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18
       }).addTo(kanjiMap);
 
       const makeIcon = (cls) =>
