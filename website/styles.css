@@ -3,19 +3,21 @@
   --accent: #0d6b5d;
   --lab-teal: #005448;
   --lab-red: #b42318;
-  --lab-muted-surface: #f6f6f7;
-  --section-heading-size: clamp(47px, 3.2vw, 72px);
-  --section-heading-leading: 0.98;
-  --section-grid-width: min(65vw, 1480px);
-  --section-copy-size: clamp(14px, 0.85vw, 16px);
+  --lab-muted-surface: #f4f7f6;
+  --site-max: 1180px;
+  --site-gutter: clamp(20px, 4vw, 56px);
+  --section-heading-size: clamp(34px, 3.2vw, 50px);
+  --section-heading-leading: 1.04;
+  --section-grid-width: min(var(--site-max), calc(100% - 2 * var(--site-gutter)));
+  --section-copy-size: 15.5px;
   --section-copy-leading: 1.55;
-  --compact-copy-size: clamp(12px, 0.72vw, 14px);
-  --section-label-size: 10px;
+  --compact-copy-size: 13.5px;
+  --section-label-size: 11px;
   --section-button-size: 13px;
-  --section-padding: 8vh;
-  --ink: #25232a;
-  --muted: #5e5b67;
-  --border: #eae8eb;
+  --section-padding: clamp(56px, 7vh, 84px);
+  --ink: #162421;
+  --muted: #52635f;
+  --border: #dfe7e4;
   --teal: #005448;
   --teal-soft: #e3f1ec;
   --alert: #b42318;
@@ -125,8 +127,8 @@ code {
 }
 
 .lab-hero {
-  --lab-unit: clamp(0.78px, min(100vw / 1600, 100vh / 960), 1.06px);
-  --lab-gutter: calc(56 * var(--lab-unit));
+  --lab-unit: clamp(0.84px, min(100vw / 1600, 100vh / 960), 1.04px);
+  --lab-gutter: max(var(--site-gutter), calc((100vw - var(--site-max)) / 2));
   z-index: 2;
   color: #fffdf9;
   pointer-events: none;
@@ -142,10 +144,10 @@ code {
 }
 
 .lab-brand {
-  top: 5.4vh;
+  top: 4.5vh;
   left: var(--lab-gutter);
   align-items: center;
-  gap: calc(20 * var(--lab-unit));
+  gap: 14px;
   color: inherit;
   pointer-events: auto;
   text-decoration: none;
@@ -154,8 +156,8 @@ code {
 }
 
 .lab-brand img {
-  width: calc(52 * var(--lab-unit));
-  height: calc(52 * var(--lab-unit));
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid rgba(255, 255, 255, 0.45);
@@ -163,40 +165,40 @@ code {
 }
 
 .lab-brand span {
-  font: 400 calc(34 * var(--lab-unit))/1 "Instrument Serif", Georgia, serif;
-  letter-spacing: -0.025em;
+  font: 400 clamp(22px, 1.8vw, 28px)/1 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.02em;
 }
 
 .lab-intro {
   left: var(--lab-gutter);
   outline: none;
   position: absolute;
-  top: 29.5vh;
+  top: 28vh;
 }
 
 .lab-nav {
   position: absolute;
-  top: 5.4vh;
+  top: 4.5vh;
   left: 50%;
   transform: translateX(-50%);
-  padding: calc(4 * var(--lab-unit));
-  border-radius: calc(24 * var(--lab-unit));
+  padding: 4px;
+  border-radius: 999px;
   pointer-events: auto;
   background: rgba(255, 253, 249, 0.94);
   backdrop-filter: blur(14px);
   box-shadow: 0 8px 28px rgba(8, 21, 18, 0.22);
   align-items: center;
   display: inline-flex;
-  gap: calc(2 * var(--lab-unit));
+  gap: 2px;
   z-index: 4;
 }
 
 .lab-nav a {
-  min-height: calc(34 * var(--lab-unit));
-  padding: 0 calc(14 * var(--lab-unit));
-  border-radius: calc(19 * var(--lab-unit));
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
   color: #242022;
-  font-size: max(12px, calc(13 * var(--lab-unit)));
+  font-size: 13px;
   place-items: center;
   font-weight: 600;
   line-height: 1;
@@ -218,8 +220,8 @@ code {
 
 .lab-intro h1 {
   margin: 0;
-  font: 400 calc(80 * var(--lab-unit))/0.94 "Instrument Serif", Georgia, serif;
-  letter-spacing: -0.035em;
+  font: 400 clamp(44px, 4.4vw, 68px)/0.96 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.03em;
   text-shadow: 0 2px 20px rgba(8, 21, 18, 0.35);
   pointer-events: auto;
 }
@@ -277,12 +279,12 @@ code {
 
 /* Frosted Glass Right Telemetry Card */
 .lab-sample {
-  top: 5.4vh;
+  top: 4.5vh;
   right: var(--lab-gutter);
-  width: calc(386 * var(--lab-unit));
-  height: calc(500 * var(--lab-unit));
-  padding: calc(32 * var(--lab-unit));
-  border-radius: calc(42 * var(--lab-unit));
+  width: clamp(290px, 23vw, 344px);
+  height: clamp(360px, 43vh, 430px);
+  padding: 24px;
+  border-radius: 28px;
   -webkit-backdrop-filter: blur(44px) saturate(0.7);
   backdrop-filter: blur(44px) saturate(0.7);
   pointer-events: auto;
@@ -294,21 +296,21 @@ code {
 }
 
 .lab-sample h2 {
-  font: 400 calc(26 * var(--lab-unit))/0.98 "Instrument Serif", Georgia, serif;
+  font: 400 22px/1.05 "Instrument Serif", Georgia, serif;
   letter-spacing: -0.015em;
   text-shadow: 0 1px 8px #0e232b1f;
   margin: 0;
 }
 
 .sample-metrics {
-  gap: calc(25 * var(--lab-unit)) calc(24 * var(--lab-unit));
-  margin: calc(40 * var(--lab-unit)) 0 0;
+  gap: 18px 20px;
+  margin: 24px 0 0;
   grid-template-columns: 1fr 1fr;
   display: grid;
 }
 
 .sample-metrics dt {
-  font-size: max(11px, calc(12 * var(--lab-unit)));
+  font-size: 12px;
   color: #fffdf9e0;
   font-weight: 500;
   line-height: 1.3;
@@ -316,9 +318,9 @@ code {
 
 .sample-metrics dd {
   align-items: baseline;
-  gap: calc(4 * var(--lab-unit));
-  margin: calc(8 * var(--lab-unit)) 0 0;
-  font: 400 calc(34 * var(--lab-unit))/1 "Instrument Serif", Georgia, serif;
+  gap: 4px;
+  margin: 5px 0 0;
+  font: 400 clamp(24px, 2vw, 30px)/1 "Instrument Serif", Georgia, serif;
   letter-spacing: -0.025em;
   white-space: nowrap;
   font-variant-numeric: lining-nums tabular-nums;
@@ -384,10 +386,10 @@ code {
 
 .lab-notes {
   right: var(--lab-gutter);
-  bottom: calc(36 * var(--lab-unit));
+  bottom: 32px;
   left: var(--lab-gutter);
-  grid-template-columns: repeat(3, calc(215 * var(--lab-unit))) 1fr calc(295 * var(--lab-unit));
-  column-gap: calc(48 * var(--lab-unit));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.1fr);
+  column-gap: clamp(20px, 3vw, 44px);
   pointer-events: auto;
   align-items: start;
   display: grid;
@@ -396,16 +398,16 @@ code {
 
 .lab-note {
   color: #fffdf9e6;
-  font-size: var(--section-copy-size);
+  font-size: 13.5px;
   font-weight: 400;
-  line-height: var(--section-copy-leading);
+  line-height: 1.48;
   text-shadow: 0 1px 10px #00000059;
   margin: 0;
 }
 
 .lab-note-contact {
   text-align: right;
-  grid-column: 5;
+  grid-column: auto;
 }
 
 .lab-note a {
@@ -495,9 +497,10 @@ code {
    LIGHT SECTIONS: ABOUT, SCAN CARDS, CAPABILITIES, SCREENS
    ========================================================= */
 .clinic-about {
-  padding-block: calc(2 * var(--section-padding)) var(--section-padding);
-  color: #25232a;
-  background: #ffffff;
+  padding-block: var(--section-padding);
+  color: var(--ink);
+  background: var(--lab-muted-surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .clinic-kicker,
@@ -554,21 +557,22 @@ code {
   isolation: isolate;
   flex-direction: column;
   justify-content: space-between;
-  min-height: clamp(260px, 25vw, 405px);
-  padding: clamp(22px, 2.2vw, 36px);
+  min-height: clamp(220px, 20vw, 290px);
+  padding: clamp(22px, 2.2vw, 32px);
+  background: #ffffff;
   display: flex;
   position: relative;
   overflow: hidden;
 }
 
 .clinic-benefit + .clinic-benefit {
-  border-left: 1px dashed #eae8eb;
+  border-left: 1px dashed var(--border);
 }
 
 .clinic-benefit h3 {
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   margin: 0;
-  font: 400 clamp(64px, 5.6vw, 110px)/0.9 "Instrument Serif", Georgia, serif;
+  font: 400 clamp(46px, 4.2vw, 72px)/0.92 "Instrument Serif", Georgia, serif;
 }
 
 .clinic-benefit .clinic-unit {
@@ -695,7 +699,7 @@ code {
 }
 
 .test-catalog-intro {
-  padding-top: calc(190 * var(--test-unit));
+  padding-top: clamp(92px, 8vw, 128px);
   position: relative;
 }
 
@@ -1093,7 +1097,7 @@ code {
 }
 
 .membership-grid {
-  width: calc(var(--section-grid-width) * 0.78);
+  width: var(--section-grid-width);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 24px);
   margin-inline: auto;
@@ -1265,9 +1269,9 @@ code {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(12, 31, 27, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(94, 234, 212, 0.14);
 }
 
 .site-header__inner {
@@ -1283,11 +1287,11 @@ code {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
-  color: var(--ink);
+  color: #fffdf9;
   font-family: 'Instrument Serif', Georgia, serif;
-  font-size: 26px;
+  font-size: 25px;
 }
 
 .brand__logo {
@@ -1295,37 +1299,46 @@ code {
   height: 34px;
   border-radius: 50%;
   object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  background: rgba(255, 253, 249, 0.95);
+  padding: 4px;
+  border-radius: 999px;
 }
 
 .nav-link {
   text-decoration: none;
-  color: var(--muted);
+  color: #242022;
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
 }
 
-.nav-link:hover,
-.nav-link[aria-current="page"] {
+.nav-link:hover {
   background: var(--teal-soft);
   color: var(--teal);
 }
 
-.nav-cta {
-  padding: 8px 14px;
-  border-radius: 999px;
+.nav-link[aria-current="page"] {
   background: var(--teal);
   color: #ffffff;
-  font-size: 13px;
+}
+
+.nav-cta {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #0c1f1b;
+  color: #ffffff;
+  font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
+  margin-left: 2px;
 }
 
 .nav-toggle {
