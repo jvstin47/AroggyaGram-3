@@ -249,10 +249,12 @@ code {
   color: #10201d;
 }
 
+.lab-cta--secondary,
 .lab-cta--ghost {
   background: rgba(255, 255, 255, 0.14);
   color: #fffdf9;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
 }
 
 /* Frosted Glass Right Telemetry Card */
