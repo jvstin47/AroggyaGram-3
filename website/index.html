@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#081512" />
   <title>AroggyaGram 3: Community Health-Response Network</title>
   <meta
     name="description"
@@ -20,313 +21,368 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="./">
-        <img class="brand__logo" src="./assets/logo.jpg" alt="AroggyaGram 3 logo" />
-        <span>AroggyaGram 3</span>
-      </a>
+  <!-- HERO: PINNED CLINICAL STAGE + FROSTED TELEMETRY -->
+  <section class="hero-story" id="top" aria-label="AroggyaGram 3 Hero">
+    <div class="hero-pin">
+      <div class="hero-frame">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
 
-      <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="./" aria-current="page">Home</a>
-        <a class="nav-link" href="./how-it-works/">How it works</a>
-        <a class="nav-link" href="./achievements/">Achievements</a>
-        <a class="nav-link" href="./status/">Status</a>
-        <a
-          class="nav-cta"
-          href="https://aroggyagram-3.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
+        <div class="lab-hero">
+          <div class="lab-top-row">
+            <a class="lab-brand" href="./" aria-label="AroggyaGram 3 Home">
+              <img src="./assets/logo.jpg" alt="AroggyaGram 3 logo" />
+              <span>AroggyaGram 3</span>
+            </a>
+          </div>
+
+          <div class="lab-middle">
+            <div class="lab-intro">
+              <nav class="lab-nav" aria-label="Primary">
+                <a href="./" aria-current="page">Home</a>
+                <a href="#screens">App</a>
+                <a href="./how-it-works/">How it works</a>
+                <a href="./achievements/">Achievements</a>
+                <a href="./status/">Status</a>
+              </nav>
+
+              <div class="lab-kicker-badge">1st Place, ACM Vibefest 2026 | Android APK v1.0.4</div>
+              <h1>
+                Turning everyday<br />
+                health needs into<br />
+                coordinated action.
+              </h1>
+
+              <div class="lab-hero-ctas">
+                <a
+                  class="hero-btn hero-btn--primary"
+                  href="https://aroggyagram-3.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Try Live Triage Demo
+                </a>
+                <a
+                  class="hero-btn hero-btn--ghost"
+                  href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk"
+                  download
+                >
+                  Download APK (v1.0.4)
+                </a>
+                <a
+                  class="hero-btn hero-btn--ghost"
+                  href="https://github.com/jvstin47/AroggyaGram-3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <aside class="lab-sample" aria-labelledby="sample-title">
+              <h2 id="sample-title">Care-Case telemetry.<br />Every request audited<br />in real time.</h2>
+              <dl class="sample-metrics" aria-label="Core AroggyaGram benchmarks">
+                <div><dt>Safety check</dt><dd>14 <span>ms</span></dd></div>
+                <div><dt>Care-Case loop</dt><dd>10 <span>stages</span></dd></div>
+                <div><dt>Voice intake</dt><dd>5 <span>languages</span></dd></div>
+                <div><dt>Responder match</dt><dd>100 <span>pts</span></dd></div>
+              </dl>
+              <div class="sample-spectrum" id="sample-spectrum" aria-hidden="true"></div>
+            </aside>
+          </div>
+
+          <div class="lab-notes">
+            <p class="lab-note">Speak or type in Malayalam, Hindi, Tamil, Bengali, or English without medical jargon.</p>
+            <p class="lab-note">Hard-coded red-flag rules catch chest pain, stroke, or breathing trouble before AI runs.</p>
+            <p class="lab-note">Stable requests match to nearby verified neighbors with an explained 100-point score.</p>
+            <p class="lab-note">Droid-Dex thermal control keeps mid-range Android phones cool during active shifts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + 3 SCAN METRIC CARDS -->
+  <section class="clinic-section" id="about" aria-labelledby="clinic-title">
+    <div class="container">
+      <p class="clinic-kicker center-text">About AroggyaGram 3</p>
+      <h2 id="clinic-title" class="editorial-h2 center-text">
+        <span class="clinic-line">We bring spoken community needs into focus,</span>
+        <span class="clinic-line">from routine insulin refills to immediate</span>
+        <span class="clinic-line">108 emergency escalation.</span>
+      </h2>
+
+      <ul class="clinic-benefits" role="list">
+        <li class="clinic-benefit">
+          <h3><span class="clinic-count">10</span> <span class="clinic-unit">Care-Case<br />stages</span></h3>
+          <div class="clinic-scan" aria-hidden="true">
+            <span class="clinic-scan-ruler"></span>
+            <span class="clinic-scan-target"></span>
+            <span class="clinic-scan-readout">01 / DRAFT -&gt; RESOLVED</span>
+          </div>
+          <p>Tracks every request from voice intake through triage, responder assignment, delivery, and follow-up.</p>
+        </li>
+
+        <li class="clinic-benefit">
+          <h3><span class="clinic-count">14</span> <span class="clinic-unit">ms safety<br />check</span></h3>
+          <div class="clinic-scan" aria-hidden="true">
+            <span class="clinic-scan-ruler"></span>
+            <span class="clinic-scan-target"></span>
+            <span class="clinic-scan-readout">02 / 108_OVERRIDE</span>
+          </div>
+          <p>Deterministic rules block volunteer matching on acute red flags and route directly to 108.</p>
+        </li>
+
+        <li class="clinic-benefit">
+          <h3><span class="clinic-count">5</span> <span class="clinic-unit">regional<br />languages</span></h3>
+          <div class="clinic-scan" aria-hidden="true">
+            <span class="clinic-scan-ruler"></span>
+            <span class="clinic-scan-target"></span>
+            <span class="clinic-scan-readout">03 / ML HI TA BN EN</span>
+          </div>
+          <p>Native Android voice recognition lets residents and caregivers speak naturally in their own dialect.</p>
+        </li>
+      </ul>
+
+      <div class="safety-panel" aria-labelledby="safety-toggle-heading">
+        <div class="safety-panel__head">
+          <div>
+            <h3 id="safety-toggle-heading" style="margin: 0 0 4px;">Interactive Safety Path Check</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+              Switch modes to see how SafetyEngine separates neighbor help from 108 emergencies.
+            </p>
+          </div>
+          <div class="segmented" role="group" aria-label="Safety path mode">
+            <button type="button" class="segmented__btn is-active" data-safety-mode="routine" aria-pressed="true">
+              Routine Request
+            </button>
+            <button type="button" class="segmented__btn segmented__btn--alert" data-safety-mode="emergency" aria-pressed="false">
+              108 Red-Flag Override
+            </button>
+          </div>
+        </div>
+        <div id="safety-path-box" class="safety-box" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE THE ANDROID APP (6 REAL SCREENSHOTS) -->
+  <section class="clinic-section clinic-section--muted" id="screens" aria-labelledby="screens-title">
+    <div class="container">
+      <p class="clinic-kicker">Physical Device Captures</p>
+      <h2 id="screens-title" class="editorial-h2">Inside the Android app.</h2>
+
+      <div class="screen-grid">
+        <button
+          type="button"
+          class="screen-card"
+          data-lightbox-src="./assets/screenshots/home.jpg"
+          data-lightbox-caption="Home Screen: One-tap voice intake, pending medicines, nearby clinics, and persistent SOS button."
         >
-          Live Triage Demo
-        </a>
-      </nav>
+          <div class="screen-card__frame">
+            <img src="./assets/screenshots/home.jpg" alt="AroggyaGram Home screen" loading="lazy" />
+          </div>
+          <h3>Home &amp; Quick Intake</h3>
+          <p>Voice/text intake, medication status, nearby clinics, and persistent SOS.</p>
+        </button>
 
-      <button
-        id="nav-toggle"
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-      >
-        Menu
+        <button
+          type="button"
+          class="screen-card"
+          data-lightbox-src="./assets/screenshots/consult.jpg"
+          data-lightbox-caption="Ask Aroggya: Multilingual voice and text clinical triage powered by Gemini Flash and safety rules."
+        >
+          <div class="screen-card__frame">
+            <img src="./assets/screenshots/consult.jpg" alt="Ask Aroggya AI consultation screen" loading="lazy" />
+          </div>
+          <h3>Ask Aroggya (Voice &amp; AI)</h3>
+          <p>Speak or type symptoms in Malayalam, Hindi, or English for instant triage.</p>
+        </button>
+
+        <button
+          type="button"
+          class="screen-card"
+          data-lightbox-src="./assets/screenshots/mission-control.jpg"
+          data-lightbox-caption="Care Case Mission Control: Vulnerability index, clinical risk badge, and immediate need summary."
+        >
+          <div class="screen-card__frame">
+            <img src="./assets/screenshots/mission-control.jpg" alt="Care Case Mission Control screen" loading="lazy" />
+          </div>
+          <h3>Care Case Mission Control</h3>
+          <p>Shows who needs help, their vulnerability score (0 to 100), and risk level.</p>
+        </button>
+
+        <button
+          type="button"
+          class="screen-card"
+          data-lightbox-src="./assets/screenshots/cases.jpg"
+          data-lightbox-caption="Care Network Cases: Live list of active refills and transport requests with responder assignments."
+        >
+          <div class="screen-card__frame">
+            <img src="./assets/screenshots/cases.jpg" alt="Care Network Cases list" loading="lazy" />
+          </div>
+          <h3>Active Care Cases</h3>
+          <p>Tracks open medicine refills and assisted transport with assigned responders.</p>
+        </button>
+
+        <button
+          type="button"
+          class="screen-card"
+          data-lightbox-src="./assets/screenshots/clinics.jpg"
+          data-lightbox-caption="Healthcare Facilities: Verified Kanjirappally PHCs, CHCs, and hospitals with OPD hours and 1-tap directions."
+        >
+          <div class="screen-card__frame">
+            <img src="./assets/screenshots/clinics.jpg" alt="Healthcare Facilities directory" loading="lazy" />
+          </div>
+          <h3>Nearby Clinics &amp; PHCs</h3>
+          <p>Real Kanjirappally hospitals and PHCs with OPD timings, beds, and 1-tap call.</p>
+        </button>
+
+        <button
+          type="button"
+          class="screen-card"
+          data-lightbox-src="./assets/screenshots/meds-malayalam.jpg"
+          data-lightbox-caption="Malayalam Medications: Native Malayalam schedule, adherence tracker, and mealtime dosage reminders."
+        >
+          <div class="screen-card__frame">
+            <img src="./assets/screenshots/meds-malayalam.jpg" alt="Malayalam medication tracker" loading="lazy" />
+          </div>
+          <h3>Malayalam Support</h3>
+          <p>Full regional language UI for daily medicine schedules and reminders.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPANDABLE CAPABILITIES CATALOG -->
+  <section class="clinic-section" id="capabilities" aria-labelledby="cap-title">
+    <div class="container">
+      <p class="clinic-kicker center-text">Platform Capabilities</p>
+      <h2 id="cap-title" class="editorial-h2 center-text">Built for real rural constraints.</h2>
+
+      <ul class="test-grid" id="cap-list" role="list">
+        <li class="test-card">
+          <span class="test-badge-num">01</span>
+          <div><h3>Voice-First Intake</h3><p>Malayalam, Hindi, Tamil, Bengali, and English speech capture.</p></div>
+        </li>
+        <li class="test-card">
+          <span class="test-badge-num">02</span>
+          <div><h3>Deterministic SafetyEngine</h3><p>Hard-coded cardiac, stroke, breathing, and trauma rules.</p></div>
+        </li>
+        <li class="test-card">
+          <span class="test-badge-num">03</span>
+          <div><h3>100-Pt Responder Match</h3><p>Ranks distance, skills, availability, language, and reliability.</p></div>
+        </li>
+        <li class="test-card">
+          <span class="test-badge-num">04</span>
+          <div><h3>Care Case Mission Control</h3><p>Single view of vulnerability, risk, plan, and audit trail.</p></div>
+        </li>
+        <li class="test-card">
+          <span class="test-badge-num">05</span>
+          <div><h3>1-Tap 108 SOS</h3><p>Non-blocking GPS capture with pre-formatted emergency SMS.</p></div>
+        </li>
+        <li class="test-card">
+          <span class="test-badge-num">06</span>
+          <div><h3>Droid-Dex Thermal Guard</h3><p>Relaxes polling and downshifts Gemini under device heat.</p></div>
+        </li>
+        <li class="test-card test-card-preview">
+          <span class="test-badge-num">07</span>
+          <div><h3>Leaflet + OSM Facilities</h3><p>Maps MaryQueens, Kanjirappally CHC, and 24/7 pharmacies.</p></div>
+        </li>
+        <li class="test-card test-card-preview">
+          <span class="test-badge-num">08</span>
+          <div><h3>Medication Adherence</h3><p>Structured tablet/syrup dosage schedules and mealtime presets.</p></div>
+        </li>
+        <li class="test-card test-card-preview">
+          <span class="test-badge-num">09</span>
+          <div><h3>Supabase RLS + Offline Cache</h3><p>22 Postgres tables with Row Level Security and local fallback.</p></div>
+        </li>
+      </ul>
+
+      <button class="test-expand" id="cap-expand-btn" type="button" aria-expanded="false" aria-controls="cap-list">
+        See all capabilities
       </button>
     </div>
+  </section>
 
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
-      <a class="nav-link" href="./" aria-current="page">Home</a>
-      <a class="nav-link" href="./how-it-works/">How it works</a>
-      <a class="nav-link" href="./achievements/">Achievements</a>
-      <a class="nav-link" href="./status/">Status</a>
-      <a
-        class="nav-link"
-        href="https://aroggyagram-3.vercel.app"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Live Triage Demo
-      </a>
+  <!-- HONEST STATUS + FAQ -->
+  <section class="clinic-section clinic-section--muted" id="status-preview" aria-labelledby="status-title">
+    <div class="container">
+      <p class="clinic-kicker">Transparency</p>
+      <h2 id="status-title" class="editorial-h2">Working today vs. planned.</h2>
+
+      <div class="status-grid">
+        <article class="status-card">
+          <span class="status-dot">Working today</span>
+          <h3>Compiled &amp; tested</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+            Android APK v1.0.4 (5.63 MB), Droid-Dex thermal plugin, 7/7 Vitest safety tests, and live web simulator.
+          </p>
+        </article>
+        <article class="status-card">
+          <span class="status-dot status-dot--sim">Simulated in demo</span>
+          <h3>Testbed &amp; fallbacks</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+            Community load simulator, Kanjirappally sample scenarios, and offline cache when API keys are omitted.
+          </p>
+        </article>
+        <article class="status-card">
+          <span class="status-dot status-dot--plan">Planned</span>
+          <h3>Field pilot</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+            ASHA cohort onboarding across 4 Kottayam panchayats, verified KYC, and clinic/108 CAD integration.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="clinic-section" id="faq" aria-labelledby="faq-title">
+    <div class="container clinic-faq">
+      <div>
+        <p class="clinic-kicker">Questions</p>
+        <h2 id="faq-title" class="editorial-h2">Before you test or deploy.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do you prevent AI from mishandling an emergency?</summary>
+          <p>Hard-coded clinical red-flag rules run in 14 ms alongside Gemini Flash. Acute cardiac, stroke, breathing, or trauma triggers block volunteer matching and route straight to 108.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I test it without setting up API keys?</summary>
+          <p>Yes. The Android APK and web triage simulator both run with realistic Kanjirappally sample scenarios and deterministic safety rules out of the box.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does Droid-Dex stop phone overheating?</summary>
+          <p>AroggyaDexPlugin reads Android thermal headroom and battery level, relaxes background query polling, disables heavy CSS animations, and downshifts Gemini 3.6 to 2.5 Flash.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where can I see events, awards, and stage photos?</summary>
+          <p>Visit the <a href="./achievements/">Achievements</a> page, powered by a single data file where new events and photos can be added in seconds.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <a class="site-footer-brand" href="#top" aria-label="AroggyaGram 3 Back to top">
+      <img src="./assets/logo.jpg" alt="" />
+      <span>AroggyaGram 3</span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="./how-it-works/">How it works</a>
+      <a href="./achievements/">Achievements</a>
+      <a href="./status/">Status</a>
+      <a href="https://aroggyagram-3.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://github.com/jvstin47/AroggyaGram-3" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">1st Place, ACM Vibefest 2026 | Android APK v1.0.4</span>
-        <h1>Turning everyday health needs into coordinated local action.</h1>
-        <p class="lead">
-          Speak or type what is wrong in Malayalam, Hindi, or English. Hard-coded safety rules catch emergencies
-          immediately, while routine needs match to a verified neighbor nearby.
-        </p>
-
-        <div class="btn-row">
-          <a
-            class="btn btn--primary"
-            href="https://aroggyagram-3.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Try Live Triage Demo
-          </a>
-          <a
-            class="btn btn--secondary"
-            href="https://github.com/jvstin47/AroggyaGram-3/raw/main/AroggyaGram-v1.0.4.apk"
-            download
-          >
-            Download Android APK (v1.0.4)
-          </a>
-          <a
-            class="btn btn--secondary"
-            href="https://github.com/jvstin47/AroggyaGram-3"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        </div>
-
-        <div class="safety-panel" aria-labelledby="safety-toggle-heading">
-          <div class="safety-panel__head">
-            <div>
-              <h2 id="safety-toggle-heading" style="margin-bottom: 4px; font-size: 1.2rem;">
-                How routing decides: Care Case vs 108 Emergency
-              </h2>
-              <p class="muted" style="margin: 0; font-size: 0.9rem;">
-                Tap a mode to see why acute emergencies never go to volunteers.
-              </p>
-            </div>
-            <div class="segmented" role="group" aria-label="Safety path mode">
-              <button
-                type="button"
-                class="segmented__btn is-active"
-                data-safety-mode="routine"
-                aria-pressed="true"
-              >
-                Routine Request
-              </button>
-              <button
-                type="button"
-                class="segmented__btn segmented__btn--alert"
-                data-safety-mode="emergency"
-                aria-pressed="false"
-              >
-                108 Red-Flag Override
-              </button>
-            </div>
-          </div>
-          <div id="safety-path-box" class="safety-box" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <h2>Inside the Android app</h2>
-        <p class="lead">
-          Real screenshots captured on physical Android hardware. Tap any screen to inspect it full-size.
-        </p>
-
-        <div class="screen-grid">
-          <button
-            type="button"
-            class="screen-card"
-            data-lightbox-src="./assets/screenshots/home.jpg"
-            data-lightbox-caption="Home Screen: One-tap voice intake, pending medicines, nearby clinics, and persistent SOS button."
-          >
-            <div class="screen-card__frame">
-              <img src="./assets/screenshots/home.jpg" alt="AroggyaGram Home screen" loading="lazy" />
-            </div>
-            <h3>Home &amp; Quick Intake</h3>
-            <p>Voice/text intake, medication status, nearby clinics, and always-visible SOS.</p>
-          </button>
-
-          <button
-            type="button"
-            class="screen-card"
-            data-lightbox-src="./assets/screenshots/consult.jpg"
-            data-lightbox-caption="Ask Aroggya: Multilingual voice and text clinical triage powered by Gemini Flash and safety rules."
-          >
-            <div class="screen-card__frame">
-              <img src="./assets/screenshots/consult.jpg" alt="Ask Aroggya AI consultation screen" loading="lazy" />
-            </div>
-            <h3>Ask Aroggya (Voice &amp; AI)</h3>
-            <p>Speak or type symptoms in Malayalam, Hindi, or English for instant triage.</p>
-          </button>
-
-          <button
-            type="button"
-            class="screen-card"
-            data-lightbox-src="./assets/screenshots/mission-control.jpg"
-            data-lightbox-caption="Care Case Mission Control: Vulnerability index, clinical risk badge, and immediate need summary."
-          >
-            <div class="screen-card__frame">
-              <img src="./assets/screenshots/mission-control.jpg" alt="Care Case Mission Control screen" loading="lazy" />
-            </div>
-            <h3>Care Case Mission Control</h3>
-            <p>Shows who needs help, their vulnerability score (0 to 100), and risk level.</p>
-          </button>
-
-          <button
-            type="button"
-            class="screen-card"
-            data-lightbox-src="./assets/screenshots/cases.jpg"
-            data-lightbox-caption="Care Network Cases: Live list of active refills and transport requests with responder assignments."
-          >
-            <div class="screen-card__frame">
-              <img src="./assets/screenshots/cases.jpg" alt="Care Network Cases list" loading="lazy" />
-            </div>
-            <h3>Active Care Cases</h3>
-            <p>Tracks open medicine refills and assisted transport with assigned responders.</p>
-          </button>
-
-          <button
-            type="button"
-            class="screen-card"
-            data-lightbox-src="./assets/screenshots/clinics.jpg"
-            data-lightbox-caption="Healthcare Facilities: Verified Kanjirappally PHCs, CHCs, and hospitals with OPD hours and 1-tap directions."
-          >
-            <div class="screen-card__frame">
-              <img src="./assets/screenshots/clinics.jpg" alt="Healthcare Facilities directory" loading="lazy" />
-            </div>
-            <h3>Nearby Clinics &amp; PHCs</h3>
-            <p>Real Kanjirappally hospitals and PHCs with OPD timings, beds, and 1-tap call.</p>
-          </button>
-
-          <button
-            type="button"
-            class="screen-card"
-            data-lightbox-src="./assets/screenshots/meds-malayalam.jpg"
-            data-lightbox-caption="Malayalam Medications: Native Malayalam schedule, adherence tracker, and mealtime dosage reminders."
-          >
-            <div class="screen-card__frame">
-              <img src="./assets/screenshots/meds-malayalam.jpg" alt="Malayalam medication tracker" loading="lazy" />
-            </div>
-            <h3>Malayalam Support</h3>
-            <p>Full regional language UI for daily medicine schedules and reminders.</p>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Why it is built differently</h2>
-        <div class="grid-3" style="margin-top: 20px;">
-          <article class="card">
-            <span class="card__tag">01. Safety First</span>
-            <h3>Hard-coded 108 rules</h3>
-            <p>
-              Chest pain, stroke signs, or severe breathing trouble trigger 108 immediately, without waiting on AI.
-            </p>
-          </article>
-          <article class="card">
-            <span class="card__tag">02. Clear Matching</span>
-            <h3>Explained responder score</h3>
-            <p>
-              Matches rank distance, skills, availability, language, and reliability so dispatch is never a black box.
-            </p>
-          </article>
-          <article class="card">
-            <span class="card__tag">03. Phone Friendly</span>
-            <h3>Thermal &amp; battery aware</h3>
-            <p>
-              Native Android monitoring (Droid-Dex) slows background polling and heavy UI when the phone gets warm.
-            </p>
-          </article>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--secondary" href="./how-it-works/">How it works in detail</a>
-          <a class="btn btn--secondary" href="./status/">See what works vs planned</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <h2>Who asks for help, and who responds</h2>
-        <div class="grid-2" style="margin-top: 20px;">
-          <article class="card">
-            <span class="card__tag">Residents &amp; Caregivers</span>
-            <h3>Voice or text in everyday speech</h3>
-            <p>
-              Speak or type in Malayalam, Hindi, Tamil, Bengali, or English. No medical terms required.
-            </p>
-          </article>
-          <article class="card">
-            <span class="card__tag">Verified Responders &amp; 108</span>
-            <h3>Scoped neighbor help or emergency bypass</h3>
-            <p>
-              Volunteers handle refills and clinic escorts. Acute cardiac, stroke, or breathing cases route straight to 108.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="grid-2" style="align-items: center;">
-          <div>
-            <span class="eyebrow">Verified Recognition</span>
-            <h2>1st Place at ACM Vibefest 2026</h2>
-            <p class="lead">
-              Demonstrated live Care Case triage, deterministic 108 override, and the compiled Android APK.
-            </p>
-            <div class="btn-row">
-              <a class="btn btn--primary" href="./achievements/">View Achievements</a>
-              <a class="btn btn--secondary" href="./status/">Full Status</a>
-            </div>
-          </div>
-          <div class="status-strip" style="grid-template-columns: 1fr;">
-            <div class="status-pill-card">
-              <span class="status-dot">Working today</span>
-              <p class="muted" style="margin: 0; font-size: 0.92rem;">
-                Android APK v1.0.4 (Droid-Dex thermal adaptation), 7/7 Vitest tests, and live web triage simulator.
-              </p>
-            </div>
-            <div class="status-pill-card">
-              <span class="status-dot status-dot--sim">Simulated in demo</span>
-              <p class="muted" style="margin: 0; font-size: 0.92rem;">
-                Community load simulator, Kanjirappally sample cases, and zero-key offline cache.
-              </p>
-            </div>
-            <div class="status-pill-card">
-              <span class="status-dot status-dot--plan">Planned</span>
-              <p class="muted" style="margin: 0; font-size: 0.92rem;">
-                ASHA panchayat field pilot, verified volunteer KYC onboarding, and clinic integration.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  </footer>
 
   <div
     id="photo-lightbox"
@@ -346,20 +402,6 @@
       <img id="lightbox-img" class="lightbox__img" src="" alt="" />
     </div>
   </div>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div>
-        <strong>AroggyaGram 3</strong>: Open-source MIT project. Advisory triage only, not a replacement for clinical care.
-      </div>
-      <div class="footer-links">
-        <a href="./how-it-works/">How it works</a>
-        <a href="./achievements/">Achievements</a>
-        <a href="./status/">Status</a>
-        <a href="https://github.com/jvstin47/AroggyaGram-3" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </footer>
 
   <script src="./script.js" defer></script>
 </body>
