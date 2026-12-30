@@ -171,29 +171,38 @@ code {
   left: var(--lab-gutter);
   outline: none;
   position: absolute;
-  top: 31.5vh;
+  top: 29.5vh;
 }
 
 .lab-nav {
+  position: absolute;
+  top: 5.4vh;
+  left: 50%;
+  transform: translateX(-50%);
   padding: calc(4 * var(--lab-unit));
-  border-radius: 0 calc(24 * var(--lab-unit)) calc(24 * var(--lab-unit)) 0;
+  border-radius: calc(24 * var(--lab-unit));
   pointer-events: auto;
-  background: #fffdf9;
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(8, 21, 18, 0.22);
   align-items: center;
   display: inline-flex;
+  gap: calc(2 * var(--lab-unit));
+  z-index: 4;
 }
 
 .lab-nav a {
   min-height: calc(32 * var(--lab-unit));
-  padding: 0 calc(13 * var(--lab-unit));
-  border-radius: 0 calc(19 * var(--lab-unit)) calc(19 * var(--lab-unit)) 0;
+  padding: 0 calc(14 * var(--lab-unit));
+  border-radius: calc(19 * var(--lab-unit));
   color: #242022;
   font-size: calc(13 * var(--lab-unit));
   place-items: center;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
-  transition: color 0.18s, background 0.18s;
+  white-space: nowrap;
+  transition: color 0.18s, background 0.18s, transform 0.15s;
   display: grid;
 }
 
@@ -208,7 +217,7 @@ code {
 }
 
 .lab-intro h1 {
-  margin: calc(38 * var(--lab-unit)) 0 0;
+  margin: 0;
   font: 400 calc(80 * var(--lab-unit))/0.94 "Instrument Serif", Georgia, serif;
   letter-spacing: -0.035em;
   text-shadow: 0 2px 20px rgba(8, 21, 18, 0.35);
@@ -255,6 +264,15 @@ code {
   color: #fffdf9;
   border: 1px solid rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(8px);
+}
+
+.cta-size {
+  font-size: 0.78em;
+  font-weight: 600;
+  opacity: 0.88;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 /* Frosted Glass Right Telemetry Card */
@@ -677,7 +695,7 @@ code {
 }
 
 .test-catalog-intro {
-  padding-top: calc(165 * var(--test-unit));
+  padding-top: calc(190 * var(--test-unit));
   position: relative;
 }
 
@@ -714,8 +732,8 @@ code {
   left: var(--arc-x);
   top: calc(var(--arc-y) * var(--test-unit));
   width: calc(74 * var(--test-unit));
-  aspect-ratio: 9 / 16;
-  border-radius: 12px;
+  aspect-ratio: 1;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid #d9e3df;
   box-shadow: 0 8px 20px rgba(16, 32, 29, 0.1);
@@ -834,29 +852,191 @@ code {
   margin: 0;
 }
 
-.screen-grid {
+.screen-carousel {
   width: var(--section-grid-width);
   margin: 32px auto 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding-bottom: 8px;
+}
+
+.screen-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.screen-grid {
+  display: flex;
   gap: 18px;
+  width: max-content;
 }
 
 .screen-card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
   background: var(--lab-muted-surface);
   border: 1px solid #eae8eb;
   border-radius: 16px;
-  padding: 14px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   text-align: left;
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.screen-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--lab-teal);
+.screen-card img {
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  border: 1px solid #eae8eb;
+  display: block;
+}
+
+.screen-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.screen-meta strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #10201d;
+}
+
+.screen-meta span {
+  font-size: var(--compact-copy-size);
+  color: #565360;
+}
+
+/* Auto-scrolling clinical marquee */
+.clinical-marquee {
+  background: #0c1f1b;
+  color: #d9f3ec;
+  border-top: 1px solid rgba(94, 234, 212, 0.16);
+  border-bottom: 1px solid rgba(94, 234, 212, 0.16);
+  overflow: hidden;
+  padding: 13px 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.clinical-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  width: max-content;
+  animation: clinical-marquee-scroll 34s linear infinite;
+}
+
+.clinical-marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.clinical-marquee-track span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+@media (hover: hover) {
+  .clinical-marquee:hover .clinical-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes clinical-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinical-marquee-track {
+    animation: none;
+  }
+}
+
+/* Desktop cursor-reactive spotlight & magnetic feedback */
+@media (hover: hover) and (pointer: fine) {
+  .test-card,
+  .screen-card,
+  .membership-card {
+    position: relative;
+  }
+
+  .test-card::after,
+  .screen-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(13, 107, 93, 0.11),
+      transparent 70%
+    );
+    transition: opacity 0.22s ease;
+  }
+
+  .test-card:hover::after,
+  .screen-card:hover::after {
+    opacity: 1;
+  }
+
+  .screen-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--lab-teal);
+    box-shadow: 0 14px 30px rgba(16, 32, 29, 0.1);
+  }
+}
+
+/* Touch-optimized interactions for mobile & coarse pointers */
+@media (hover: none), (pointer: coarse) {
+  .lab-cta:active,
+  .screen-card:active,
+  .test-card:active,
+  .membership-link:active,
+  .clinic-benefit:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+  }
+
+  .clinic-benefit.is-touched::before {
+    opacity: 1;
+  }
+
+  .clinic-benefit.is-touched .clinic-scan {
+    opacity: 0.78;
+  }
+}
+
+/* Scroll-triggered reveal */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.2, 0.65, 0.25, 1), transform 0.55s cubic-bezier(0.2, 0.65, 0.25, 1);
+  }
+
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .screen-card__frame {
@@ -1317,13 +1497,25 @@ tr:last-child td { border-bottom: none; }
     transform: none;
   }
 
-  .lab-brand { gap: 10px; min-height: 44px; top: 12px; }
-  .lab-brand img { width: 34px; height: 34px; }
-  .lab-brand span { font-size: 28px; }
-  .lab-intro { top: 64px; right: var(--lab-gutter); }
-  .lab-nav { border-radius: 0 24px 24px 0; max-width: 100%; padding: 3px; }
-  .lab-nav a { border-radius: 0 21px 21px 0; min-height: 42px; padding-inline: 12px; font-size: 13px; }
-  .lab-intro h1 { max-width: 14ch; margin-top: 20px; font-size: clamp(38px, 11vw, 56px); line-height: 0.95; }
+  .lab-brand { gap: 10px; min-height: 44px; top: 10px; }
+  .lab-brand img { width: 32px; height: 32px; }
+  .lab-brand span { font-size: 25px; }
+  .lab-nav {
+    top: 58px;
+    left: var(--lab-gutter);
+    right: var(--lab-gutter);
+    transform: none;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-radius: 22px;
+    max-width: calc(100% - 2 * var(--lab-gutter));
+    padding: 3px;
+  }
+  .lab-nav::-webkit-scrollbar { display: none; }
+  .lab-nav a { border-radius: 18px; min-height: 38px; padding-inline: 11px; font-size: 12px; }
+  .lab-intro { top: 118px; right: var(--lab-gutter); }
+  .lab-intro h1 { max-width: 14ch; margin-top: 0; font-size: clamp(36px, 10.5vw, 54px); line-height: 0.95; }
   .lab-intro h1 span { white-space: normal; display: inline; }
   .lab-cta { padding: 10px 14px; font-size: 13px; }
 
@@ -1349,12 +1541,19 @@ tr:last-child td { border-bottom: none; }
 
   .clinic-benefits,
   .test-grid,
-  .screen-grid,
   .membership-grid,
   .clinic-faq,
   .grid-2,
   .grid-3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screen-carousel {
+    scroll-snap-type: x mandatory;
+  }
+
+  .screen-card {
+    flex: 0 0 74vw;
   }
 
   .membership-grid { width: var(--section-grid-width); }

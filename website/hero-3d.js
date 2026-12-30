@@ -1484,11 +1484,114 @@ function setupHeroNav() {
   }
 }
 
+function setupDeviceOptimizedInteractions() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Desktop cursor-reactive spotlight + magnetic CTA pull
+  if (finePointer && !reducedMotion) {
+    document.querySelectorAll('.test-card, .screen-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    document.querySelectorAll('.lab-cta').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.12;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  } else {
+    // 2. Touch-optimized tap-to-activate liquid scan tiles
+    const tiles = Array.from(document.querySelectorAll('.clinic-benefit'));
+    if (tiles.length > 0) {
+      tiles[0].classList.add('is-touched');
+      tiles.forEach((tile) => {
+        tile.addEventListener('click', () => {
+          tiles.forEach((t) => t.classList.remove('is-touched'));
+          tile.classList.add('is-touched');
+        });
+      });
+    }
+  }
+
+  // 3. Auto-scrolling screenshot strip (pauses on hover/touch/wheel)
+  const strip = document.querySelector('[data-autoscroll-strip]');
+  if (strip && !reducedMotion) {
+    let paused = false;
+    let resumeTimer = 0;
+    let dir = 1;
+    const pause = (ms = 3200) => {
+      paused = true;
+      window.clearTimeout(resumeTimer);
+      if (ms > 0) {
+        resumeTimer = window.setTimeout(() => {
+          paused = false;
+        }, ms);
+      }
+    };
+
+    strip.addEventListener('pointerenter', () => pause(0));
+    strip.addEventListener('pointerleave', () => pause(800));
+    strip.addEventListener('touchstart', () => pause(3500), { passive: true });
+    strip.addEventListener('wheel', () => pause(3500), { passive: true });
+
+    let lastTick = performance.now();
+    const stepStrip = (now) => {
+      const dt = Math.min(0.05, (now - lastTick) / 1000);
+      lastTick = now;
+      if (!paused && !document.hidden) {
+        const maxScroll = strip.scrollWidth - strip.clientWidth;
+        if (maxScroll > 12) {
+          const rect = strip.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight) {
+            strip.scrollLeft += dir * 28 * dt;
+            if (strip.scrollLeft >= maxScroll - 1) dir = -1;
+            else if (strip.scrollLeft <= 1) dir = 1;
+          }
+        }
+      }
+      requestAnimationFrame(stepStrip);
+    };
+    requestAnimationFrame(stepStrip);
+  }
+
+  // 4. Staggered scroll-triggered reveals
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealTargets = Array.from(document.querySelectorAll('.test-card:not(.test-card-preview), .membership-card, .faq-item'));
+    revealTargets.forEach((el, idx) => {
+      el.setAttribute('data-reveal', '');
+      el.style.transitionDelay = `${(idx % 3) * 55}ms`;
+    });
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealTargets.forEach((el) => revObs.observe(el));
+  }
+}
+
 async function initScene() {
   buildSpectrumBars();
   setupAboutInteractions();
   setupCatalogExpand();
   setupHeroNav();
+  setupDeviceOptimizedInteractions();
 
   setProgress(10);
   if (!sceneHost) {
@@ -1914,9 +2017,11 @@ async function initScene() {
     pointerSmooth.y = MathUtils.lerp(pointerSmooth.y, pointerTarget.y, pBlend);
 
     const pxScale = compactMq.matches ? 0 : 1 - centering;
+    const ambientX = compactMq.matches ? Math.sin(physics.time * 0.45) * 0.52 : 0;
+    const ambientY = compactMq.matches ? Math.cos(physics.time * 0.35) * 0.32 : 0;
     camera.position.set(
-      pointerSmooth.x * W.camera.parallax * pxScale,
-      -pointerSmooth.y * W.camera.parallax * 0.6 * pxScale,
+      pointerSmooth.x * W.camera.parallax * pxScale + ambientX,
+      -pointerSmooth.y * W.camera.parallax * 0.6 * pxScale + ambientY,
       16 + retreat
     );
     camera.lookAt(0, 0, 1.8);

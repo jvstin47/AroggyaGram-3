@@ -48,14 +48,15 @@
               <span>AroggyaGram 3</span>
             </a>
 
-            <main class="lab-intro" id="home">
-              <nav class="lab-nav" aria-label="Primary navigation">
-                <a href="./how-it-works/">How it works</a>
-                <a href="#screens">Screens</a>
-                <a href="./achievements/">Achievements</a>
-                <a href="./status/">Status</a>
-              </nav>
+            <nav class="lab-nav" aria-label="Primary navigation">
+              <a href="#home" aria-current="location">Home</a>
+              <a href="./how-it-works/">How it works</a>
+              <a href="#screens">Screens</a>
+              <a href="./achievements/">Achievements</a>
+              <a href="./status/">Status</a>
+            </nav>
 
+            <main class="lab-intro" id="home" tabindex="-1">
               <h1>
                 <span>Care coordination,</span>
                 <span>faster from the</span>
@@ -77,7 +78,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Download APK v1.0.4
+                  Download APK v1.0.4 &#8595; <span class="cta-size">5.63 MB</span>
                 </a>
               </div>
             </main>
@@ -136,6 +137,27 @@
       <div class="scene-progress">
         <span class="scene-progress-spinner" aria-hidden="true"></span>
         <span class="scene-progress-value">0%</span>
+      </div>
+    </div>
+
+    <div class="clinical-marquee" aria-label="Verified system highlights">
+      <div class="clinical-marquee-track">
+        <span>1st Place · ACM Vibefest 2026</span>
+        <span>14 ms Deterministic SafetyEngine</span>
+        <span>10-Stage Care Case Lifecycle</span>
+        <span>5 Indian Languages · Voice First</span>
+        <span>108 Emergency Dispatch Override</span>
+        <span>Droid-Dex Thermal Guard</span>
+        <span>7/7 Core Vitest Suite Passing</span>
+        <span>Android APK v1.0.4 (5.63 MB)</span>
+        <span aria-hidden="true">1st Place · ACM Vibefest 2026</span>
+        <span aria-hidden="true">14 ms Deterministic SafetyEngine</span>
+        <span aria-hidden="true">10-Stage Care Case Lifecycle</span>
+        <span aria-hidden="true">5 Indian Languages · Voice First</span>
+        <span aria-hidden="true">108 Emergency Dispatch Override</span>
+        <span aria-hidden="true">Droid-Dex Thermal Guard</span>
+        <span aria-hidden="true">7/7 Core Vitest Suite Passing</span>
+        <span aria-hidden="true">Android APK v1.0.4 (5.63 MB)</span>
       </div>
     </div>
 
@@ -343,11 +365,12 @@
         <p class="clinic-kicker">Android App v1.0.4</p>
         <h2 id="screens-title">Real screens from the Capacitor build</h2>
         <p class="screens-sub">
-          Tap any screen to inspect the actual mobile UI running on Android.
+          Tap any screen to inspect the live mobile UI, or swipe through the showcase.
         </p>
       </div>
 
-      <div class="screen-grid">
+      <div class="screen-carousel" data-autoscroll-strip>
+        <div class="screen-grid">
         <button
           class="screen-card"
           type="button"
@@ -449,6 +472,7 @@
             <span>Regional care instructions</span>
           </span>
         </button>
+        </div>
       </div>
     </section>
 
