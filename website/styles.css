@@ -460,32 +460,141 @@ code {
 }
 
 .scene-progress {
-  aspect-ratio: 1;
-  place-items: center;
-  width: 72px;
-  display: grid;
-}
-
-.scene-progress-spinner {
-  border: 1px solid #164e44;
-  border-top: 2px solid #5eead4;
-  border-radius: 50%;
-  grid-area: 1 / 1;
-  width: 100%;
-  height: 100%;
-  animation: 0.9s linear infinite spin;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .scene-progress-value {
   color: #fffdf9;
   font-variant-numeric: tabular-nums;
-  grid-area: 1 / 1;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+/*
+From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/slimy-tiger-93
+MIT License, Copyright (c) Nawsome
+*/
+.uiverse-loadingspinner {
+  --square: 26px;
+  --offset: 30px;
+  --duration: 2.4s;
+  --delay: 0.2s;
+  --timing-function: ease-in-out;
+  --in-duration: 0.4s;
+  --in-delay: 0.1s;
+  --in-timing-function: ease-out;
+  width: calc(3 * var(--offset) + var(--square));
+  height: calc(2 * var(--offset) + var(--square));
+  padding: 0;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.uiverse-loadingspinner div {
+  display: inline-block;
+  background: darkorange;
+  border: none;
+  border-radius: 2px;
+  width: var(--square);
+  height: var(--square);
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  font-size: 6pt;
+  color: black;
+}
+
+.uiverse-loadingspinner .uiverse-square-1 {
+  left: calc(0 * var(--offset));
+  top: calc(0 * var(--offset));
+  animation: uiverse-square1 var(--duration) var(--delay) var(--timing-function) infinite,
+             uiverse-squarefadein var(--in-duration) calc(1 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.uiverse-loadingspinner .uiverse-square-2 {
+  left: calc(0 * var(--offset));
+  top: calc(1 * var(--offset));
+  animation: uiverse-square2 var(--duration) var(--delay) var(--timing-function) infinite,
+             uiverse-squarefadein var(--in-duration) calc(1 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.uiverse-loadingspinner .uiverse-square-3 {
+  left: calc(1 * var(--offset));
+  top: calc(1 * var(--offset));
+  animation: uiverse-square3 var(--duration) var(--delay) var(--timing-function) infinite,
+             uiverse-squarefadein var(--in-duration) calc(2 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.uiverse-loadingspinner .uiverse-square-4 {
+  left: calc(2 * var(--offset));
+  top: calc(1 * var(--offset));
+  animation: uiverse-square4 var(--duration) var(--delay) var(--timing-function) infinite,
+             uiverse-squarefadein var(--in-duration) calc(3 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+.uiverse-loadingspinner .uiverse-square-5 {
+  left: calc(3 * var(--offset));
+  top: calc(1 * var(--offset));
+  animation: uiverse-square5 var(--duration) var(--delay) var(--timing-function) infinite,
+             uiverse-squarefadein var(--in-duration) calc(4 * var(--in-delay)) var(--in-timing-function) both;
+}
+
+@keyframes uiverse-square1 {
+  0% { left: calc(0 * var(--offset)); top: calc(0 * var(--offset)); }
+  8.333% { left: calc(0 * var(--offset)); top: calc(1 * var(--offset)); }
+  100% { left: calc(0 * var(--offset)); top: calc(1 * var(--offset)); }
+}
+
+@keyframes uiverse-square2 {
+  0% { left: calc(0 * var(--offset)); top: calc(1 * var(--offset)); }
+  8.333% { left: calc(0 * var(--offset)); top: calc(2 * var(--offset)); }
+  16.67% { left: calc(1 * var(--offset)); top: calc(2 * var(--offset)); }
+  25.00% { left: calc(1 * var(--offset)); top: calc(1 * var(--offset)); }
+  83.33% { left: calc(1 * var(--offset)); top: calc(1 * var(--offset)); }
+  91.67% { left: calc(1 * var(--offset)); top: calc(0 * var(--offset)); }
+  100% { left: calc(0 * var(--offset)); top: calc(0 * var(--offset)); }
+}
+
+@keyframes uiverse-square3 {
+  0%, 100% { left: calc(1 * var(--offset)); top: calc(1 * var(--offset)); }
+  16.67% { left: calc(1 * var(--offset)); top: calc(1 * var(--offset)); }
+  25.00% { left: calc(1 * var(--offset)); top: calc(0 * var(--offset)); }
+  33.33% { left: calc(2 * var(--offset)); top: calc(0 * var(--offset)); }
+  41.67% { left: calc(2 * var(--offset)); top: calc(1 * var(--offset)); }
+  66.67% { left: calc(2 * var(--offset)); top: calc(1 * var(--offset)); }
+  75.00% { left: calc(2 * var(--offset)); top: calc(2 * var(--offset)); }
+  83.33% { left: calc(1 * var(--offset)); top: calc(2 * var(--offset)); }
+  91.67% { left: calc(1 * var(--offset)); top: calc(1 * var(--offset)); }
+}
+
+@keyframes uiverse-square4 {
+  0% { left: calc(2 * var(--offset)); top: calc(1 * var(--offset)); }
+  33.33% { left: calc(2 * var(--offset)); top: calc(1 * var(--offset)); }
+  41.67% { left: calc(2 * var(--offset)); top: calc(2 * var(--offset)); }
+  50.00% { left: calc(3 * var(--offset)); top: calc(2 * var(--offset)); }
+  58.33% { left: calc(3 * var(--offset)); top: calc(1 * var(--offset)); }
+  100% { left: calc(3 * var(--offset)); top: calc(1 * var(--offset)); }
+}
+
+@keyframes uiverse-square5 {
+  0% { left: calc(3 * var(--offset)); top: calc(1 * var(--offset)); }
+  50.00% { left: calc(3 * var(--offset)); top: calc(1 * var(--offset)); }
+  58.33% { left: calc(3 * var(--offset)); top: calc(0 * var(--offset)); }
+  66.67% { left: calc(2 * var(--offset)); top: calc(0 * var(--offset)); }
+  75.00% { left: calc(2 * var(--offset)); top: calc(1 * var(--offset)); }
+  100% { left: calc(2 * var(--offset)); top: calc(1 * var(--offset)); }
+}
+
+@keyframes uiverse-squarefadein {
+  0% { transform: scale(0.75); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 #loading.is-ready {
