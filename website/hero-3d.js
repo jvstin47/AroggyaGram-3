@@ -1739,6 +1739,305 @@ function setupDeviceOptimizedInteractions() {
     });
   }
 
+  // 8. In-Browser Interactive Triage Simulator + Leaflet Map
+  const simInput = document.getElementById('sim-input');
+  const simLang = document.getElementById('sim-lang');
+  const ctxAlone = document.getElementById('ctx-alone');
+  const ctxElderly = document.getElementById('ctx-elderly');
+  const ctxMobility = document.getElementById('ctx-mobility');
+  const runBtn = document.getElementById('run-triage-btn');
+  const presetBtns = Array.from(document.querySelectorAll('.preset-chip'));
+  const outTitle = document.getElementById('sim-case-title');
+  const outRisk = document.getElementById('sim-risk-badge');
+  const outState = document.getElementById('sim-state-badge');
+  const outVuln = document.getElementById('sim-vuln-score');
+  const outPathway = document.getElementById('sim-pathway');
+  const outLatency = document.getElementById('sim-latency');
+  const outDirectives = document.getElementById('sim-directives-box');
+  const outMatchCard = document.getElementById('sim-match-card');
+  const mapReadout = document.getElementById('map-facility-readout');
+
+  if (simInput && runBtn && outTitle) {
+    const PRESETS = {
+      cardiac: {
+        lang: 'en',
+        alone: true,
+        elderly: true,
+        mobility: false,
+        text: 'My 74-year-old grandfather has severe chest pain radiating to his left arm and sweating.'
+      },
+      insulin: {
+        lang: 'ml',
+        alone: true,
+        elderly: true,
+        mobility: false,
+        text: 'Ammamma missed her morning insulin dose, feels shaky and dizzy. Pharmacy is 12 km away.'
+      },
+      fall: {
+        lang: 'en',
+        alone: true,
+        elderly: true,
+        mobility: true,
+        text: 'Elderly uncle fell in the bathroom and cannot get up. Mild bruising on hip.'
+      },
+      fever: {
+        lang: 'en',
+        alone: false,
+        elderly: false,
+        mobility: false,
+        text: 'Mild fever and dry cough since yesterday evening. Need paracetamol refill and tele-check.'
+      }
+    };
+
+    const COORDS = {
+      patient: [9.5569, 76.7867],
+      responder: [9.5612, 76.7815],
+      maryqueens: [9.5522, 76.8015],
+      chc: [9.5592, 76.7795],
+      chirakkadavu: [9.5485, 76.7755],
+      pharmacy: [9.5595, 76.7918]
+    };
+
+    let kanjiMap = null;
+    let routePolyline = null;
+    let patientPulse = null;
+
+    const initLeaflet = () => {
+      const mapEl = document.getElementById('kanji-leaflet-map');
+      if (!mapEl || typeof window.L === 'undefined' || kanjiMap) return;
+      const L = window.L;
+      kanjiMap = L.map(mapEl, {
+        center: [9.5562, 76.788],
+        zoom: 14,
+        zoomControl: false,
+        attributionControl: false,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 18,
+        subdomains: 'abcd'
+      }).addTo(kanjiMap);
+
+      const makeIcon = (cls) =>
+        L.divIcon({
+          className: '',
+          html: `<div class="lf-pin ${cls}"></div>`,
+          iconSize: [14, 14],
+          iconAnchor: [7, 7]
+        });
+
+      patientPulse = L.circle(COORDS.patient, {
+        radius: 260,
+        color: '#d62828',
+        fillColor: '#d62828',
+        fillOpacity: 0.14,
+        weight: 1.5
+      }).addTo(kanjiMap);
+
+      L.marker(COORDS.patient, { icon: makeIcon('lf-pin--patient') })
+        .addTo(kanjiMap)
+        .bindTooltip('Patient', { permanent: true, direction: 'right', offset: [8, 0], className: 'lf-label' });
+
+      [
+        { coords: COORDS.maryqueens, cls: 'lf-pin--hospital', short: 'MaryQueens (1.8 km)', info: 'MaryQueens Mission Hospital · 1.8 km · 24/7 Trauma & ICU' },
+        { coords: COORDS.chc, cls: 'lf-pin--chc', short: 'Kanjirappally CHC', info: 'Kanjirappally General CHC · 2.4 km · Diagnostics & Pharmacy' },
+        { coords: COORDS.chirakkadavu, cls: 'lf-pin--chc', short: 'Chirakkadavu PHC', info: 'Chirakkadavu PHC · 3.1 km · ASHA Coordination Hub' },
+        { coords: COORDS.pharmacy, cls: 'lf-pin--pharmacy', short: "St. Dominic's 24/7", info: "St. Dominic's 24/7 Pharmacy · 2.0 km · Insulin & BP Stock" },
+        { coords: COORDS.responder, cls: 'lf-pin--responder', short: 'Responder (1.1 km)', info: 'Arjun Nair · 1.1 km · Verified First Responder (95/100 match)' }
+      ].forEach((m) => {
+        const marker = L.marker(m.coords, { icon: makeIcon(m.cls) }).addTo(kanjiMap);
+        marker.bindTooltip(m.short, { direction: 'top', offset: [0, -8], className: 'lf-label' });
+        marker.on('click', () => {
+          if (mapReadout) mapReadout.textContent = m.info;
+        });
+      });
+
+      routePolyline = L.polyline([COORDS.patient, COORDS.maryqueens], {
+        color: '#d62828',
+        weight: 3,
+        dashArray: '6 5'
+      }).addTo(kanjiMap);
+    };
+
+    const CARDIAC = ['chest pain', 'crushing chest', 'heart attack', 'left arm', 'pressure in chest', 'tightness in chest', 'jaw pain'];
+    const RESP = ['cannot breathe', "can't breathe", 'gasping', 'difficulty breathing', 'choking', 'turning blue'];
+    const NEURO = ['stroke', 'face drooping', 'slurred speech', 'unconscious', 'passed out', 'seizure', 'fainted'];
+    const TRAUMA = ['cannot get up', "can't get up", 'unable to stand', 'severe bleeding', 'head injury', 'fracture'];
+
+    const evaluateSim = (notify = false) => {
+      const text = (simInput.value || '').trim().toLowerCase();
+      const hasCardiac = CARDIAC.some((t) => text.includes(t));
+      const hasResp = RESP.some((t) => text.includes(t));
+      const hasNeuro = NEURO.some((t) => text.includes(t));
+      const hasTrauma = TRAUMA.some((t) => text.includes(t));
+      const isEmergency = hasCardiac || hasResp || hasNeuro || hasTrauma;
+
+      let vuln = 15;
+      const warnings = [];
+      if (ctxAlone && ctxAlone.checked) {
+        vuln += 25;
+        warnings.push('Lives alone without immediate supervision (+25).');
+      }
+      if (ctxElderly && ctxElderly.checked) {
+        vuln += 20;
+        warnings.push('Age 70+ elevated complication risk (+20).');
+      }
+      if (ctxMobility && ctxMobility.checked) {
+        vuln += 25;
+        warnings.push('Impaired mobility complicates self-care (+25).');
+      }
+
+      const isDiabeticUrgent =
+        (text.includes('insulin') || text.includes('sugar') || text.includes('diabet')) &&
+        (text.includes('missed') || text.includes('shaky') || text.includes('dizzy'));
+      if (isDiabeticUrgent) {
+        vuln += 20;
+        warnings.push('Missed medication with hypoglycemia signs (+20).');
+      }
+
+      let title = 'Routine Community Care Case';
+      let risk = 'LOW';
+      let riskClass = 'risk-badge--low';
+      let state = 'ASSIGNED';
+      let pathway = 'Volunteer Care Support';
+      let directives = [
+        'Cleared by SafetyEngine: No acute life-safety red flags.',
+        'Matched to nearest verified volunteer for pharmacy pickup & check-in.',
+        'Schedule follow-up verification in 4 hours.'
+      ];
+
+      if (isEmergency) {
+        vuln = Math.min(100, vuln + 50);
+        risk = 'CRITICAL';
+        riskClass = 'risk-badge--critical';
+        state = 'ESCALATED (108)';
+        pathway = '108 Ambulance Bypass';
+        title = hasCardiac
+          ? 'Acute Cardiac Symptoms'
+          : hasResp
+          ? 'Severe Respiratory Distress'
+          : hasNeuro
+          ? 'Acute Neurological / Stroke Signs'
+          : 'Major Trauma / Unable to Stand';
+        directives = [
+          'CRITICAL: Deterministic SafetyEngine bypassed volunteer queue.',
+          'Initiate immediate 108 Emergency Ambulance dispatch to GPS coordinates.',
+          'Alert registered family caregivers & nearest ASHA hub.'
+        ];
+      } else if (isDiabeticUrgent || vuln >= 60) {
+        risk = 'HIGH';
+        riskClass = 'risk-badge--high';
+        state = 'MATCHING -> ASSIGNED';
+        pathway = 'Priority Responder + Clinic';
+        title = isDiabeticUrgent ? 'Urgent Insulin Refill & Check' : 'High-Vulnerability Care Case';
+        directives = [
+          "Priority community dispatch via St. Dominic's 24/7 Pharmacy.",
+          'First Responder verifies blood glucose & delivers insulin cold-pack.',
+          'Escalate to Kanjirappally CHC if dizziness persists.'
+        ];
+      } else if (vuln >= 35 || text.includes('fever') || text.includes('cough')) {
+        risk = 'MODERATE';
+        riskClass = 'risk-badge--moderate';
+        state = 'MATCHING -> ASSIGNED';
+        pathway = 'Local Volunteer Escort';
+      }
+
+      vuln = Math.min(100, vuln);
+      outTitle.textContent = title;
+      outRisk.textContent = risk;
+      outRisk.className = `risk-badge ${riskClass}`;
+      outState.textContent = state;
+      outVuln.textContent = `${vuln} / 100`;
+      outPathway.textContent = pathway;
+      outLatency.textContent = isEmergency ? '14 ms (Deterministic)' : '380 ms (Gemini + Rules)';
+
+      outDirectives.className = `sim-directives${isEmergency ? ' is-emergency' : ''}`;
+      outDirectives.replaceChildren();
+      const heading = document.createElement('strong');
+      heading.textContent = isEmergency ? 'Deterministic Safety Directives' : 'Orchestrator Action Plan';
+      const list = document.createElement('ul');
+      [...directives, ...warnings].forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        list.appendChild(li);
+      });
+      outDirectives.append(heading, list);
+
+      outMatchCard.replaceChildren();
+      if (isEmergency) {
+        if (routePolyline) {
+          routePolyline.setLatLngs([COORDS.patient, COORDS.maryqueens]);
+          routePolyline.setStyle({ color: '#d62828' });
+        }
+        if (patientPulse) patientPulse.setStyle({ color: '#d62828', fillColor: '#d62828' });
+
+        const h = document.createElement('strong');
+        h.style.color = '#b42318';
+        h.textContent = '108 Emergency Override';
+        const p = document.createElement('p');
+        p.style.margin = '6px 0 8px';
+        p.textContent = 'Untrained volunteer matching is disabled for acute red-flag triggers.';
+        const target = document.createElement('div');
+        target.innerHTML = '<strong>Target: MaryQueens Mission</strong><br><span>1.8 km · 24/7 Trauma &amp; ICU</span>';
+        outMatchCard.append(h, p, target);
+      } else {
+        if (routePolyline) {
+          routePolyline.setLatLngs([COORDS.responder, COORDS.patient]);
+          routePolyline.setStyle({ color: '#2563eb' });
+        }
+        if (patientPulse) patientPulse.setStyle({ color: '#005448', fillColor: '#005448' });
+
+        const distScore = 36;
+        const skillScore = isDiabeticUrgent ? 30 : 25;
+        const availScore = 15;
+        const relScore = 14;
+        const total = distScore + skillScore + availScore + relScore;
+
+        const h = document.createElement('strong');
+        h.style.color = '#0d6b5d';
+        h.textContent = `Match Score (${total}/100)`;
+        const sub = document.createElement('div');
+        sub.style.margin = '6px 0';
+        sub.innerHTML = `<strong>Arjun Nair · 1.1 km away</strong><br><span>First Responder · ${simLang && simLang.value === 'ml' ? 'Malayalam Fluent' : 'Bilingual'}</span>`;
+        const br = document.createElement('div');
+        br.textContent = `Distance ${distScore}/40 · Skills ${skillScore}/30 · Availability ${availScore}/15`;
+        const bar = document.createElement('div');
+        bar.className = 'match-score-bar';
+        const fill = document.createElement('div');
+        fill.style.width = `${total}%`;
+        bar.appendChild(fill);
+        outMatchCard.append(h, sub, br, bar);
+      }
+
+      if (notify) showNotice(`${title}: ${state}`);
+    };
+
+    const applyPreset = (key, notify = false) => {
+      const p = PRESETS[key];
+      if (!p) return;
+      presetBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-preset') === key));
+      if (simLang) simLang.value = p.lang;
+      if (ctxAlone) ctxAlone.checked = p.alone;
+      if (ctxElderly) ctxElderly.checked = p.elderly;
+      if (ctxMobility) ctxMobility.checked = p.mobility;
+      simInput.value = p.text;
+      evaluateSim(notify);
+    };
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-preset'), true));
+    });
+    runBtn.addEventListener('click', () => evaluateSim(true));
+    [ctxAlone, ctxElderly, ctxMobility, simLang].forEach((el) => {
+      if (el) el.addEventListener('change', () => evaluateSim(false));
+    });
+
+    if (document.readyState === 'complete') initLeaflet();
+    else window.addEventListener('load', initLeaflet);
+    applyPreset('cardiac', false);
+  }
+
   // 4. Staggered scroll-triggered reveals
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const revealTargets = Array.from(document.querySelectorAll('.test-card:not(.test-card-preview), .membership-card, .faq-item'));

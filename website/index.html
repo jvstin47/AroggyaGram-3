@@ -25,6 +25,16 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+      defer
+    ></script>
     <link rel="stylesheet" href="./styles.css" />
     <script type="importmap">
       {
@@ -75,13 +85,8 @@
               </h1>
 
               <div class="lab-hero-actions">
-                <a
-                  class="lab-cta lab-cta--primary"
-                  href="https://aroggyagram-3.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Live Triage Demo &#8599;
+                <a class="lab-cta lab-cta--primary" href="#simulator">
+                  Try Triage Simulator &#8595;
                 </a>
                 <a
                   class="lab-cta lab-cta--secondary"
@@ -380,6 +385,135 @@
       </button>
     </section>
 
+    <section class="sim-section" id="simulator" aria-labelledby="demo-title">
+      <div class="sim-head">
+        <p class="clinic-kicker">Interactive Triage Sandbox</p>
+        <h2 id="demo-title">Test SafetyEngine &amp; MatchingService</h2>
+        <p class="sim-sub">
+          Runs the deterministic red-flag rules and 100-point responder scoring in your browser
+          against Kanjirappally Block clinics.
+        </p>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-phone">
+          <div class="sim-phone__notch">
+            <span>AroggyaGram v1.0.4 · Kanjirappally Node</span>
+            <span class="sim-online-dot">LIVE</span>
+          </div>
+
+          <div class="sim-field">
+            <span class="sim-label">1. Test Scenarios</span>
+            <div class="preset-chips" id="sim-scenario-presets">
+              <button type="button" class="preset-chip is-active" data-preset="cardiac">
+                Chest Pain (Cardiac)
+              </button>
+              <button type="button" class="preset-chip" data-preset="insulin">
+                Insulin Refill (Malayalam)
+              </button>
+              <button type="button" class="preset-chip" data-preset="fall">
+                Elderly Fall (Lives Alone)
+              </button>
+              <button type="button" class="preset-chip" data-preset="fever">
+                Fever &amp; Cough (Routine)
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-label-row">
+              <label class="sim-label" for="sim-input">2. Citizen Voice / Text Intake</label>
+              <select id="sim-lang" class="sim-select" aria-label="Input language">
+                <option value="en">English</option>
+                <option value="ml">Malayalam + English</option>
+                <option value="hi">Hindi + English</option>
+              </select>
+            </div>
+            <textarea
+              id="sim-input"
+              class="sim-textarea"
+              rows="3"
+              maxlength="400"
+              placeholder="Describe symptoms, missed medications, or emergency..."
+            ></textarea>
+          </div>
+
+          <div class="sim-field">
+            <span class="sim-label">3. Vulnerability Modifiers</span>
+            <div class="toggle-row">
+              <label class="toggle-pill">
+                <input type="checkbox" id="ctx-alone" checked />
+                <span>Lives Alone (+25)</span>
+              </label>
+              <label class="toggle-pill">
+                <input type="checkbox" id="ctx-elderly" checked />
+                <span>Age 70+ (+20)</span>
+              </label>
+              <label class="toggle-pill">
+                <input type="checkbox" id="ctx-mobility" />
+                <span>Impaired Mobility (+25)</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="run-triage-btn" class="sim-run-btn">
+            <span id="run-btn-label">Run Triage &amp; Dispatch Pipeline</span>
+            <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
+
+        <div class="sim-output" id="sim-output-panel" aria-live="polite">
+          <div class="sim-output__header">
+            <div>
+              <span class="sim-output__eyebrow">SafetyEngine &#8594; SituationEngine &#8594; MatchingService</span>
+              <h3 id="sim-case-title" class="sim-output__title">Acute Cardiac Symptoms</h3>
+            </div>
+            <div class="sim-badges">
+              <span id="sim-risk-badge" class="risk-badge risk-badge--critical">CRITICAL</span>
+              <span id="sim-state-badge" class="state-badge">ESCALATED (108)</span>
+            </div>
+          </div>
+
+          <div class="sim-metrics-row">
+            <div class="sim-metric-box">
+              <span>Vulnerability Score</span>
+              <strong id="sim-vuln-score">95 / 100</strong>
+            </div>
+            <div class="sim-metric-box">
+              <span>Dispatch Pathway</span>
+              <strong id="sim-pathway">108 Ambulance Bypass</strong>
+            </div>
+            <div class="sim-metric-box">
+              <span>Triage Latency</span>
+              <strong id="sim-latency">14 ms (Deterministic)</strong>
+            </div>
+          </div>
+
+          <div id="sim-directives-box" class="sim-directives"></div>
+
+          <div class="sim-map-grid">
+            <div class="kanji-map" aria-label="Kanjirappally Dispatch Map">
+              <div class="kanji-map__header">
+                <span>Leaflet + OSM · Kanjirappally, Kottayam</span>
+                <span>5 km radius</span>
+              </div>
+              <div
+                id="kanji-leaflet-map"
+                class="kanji-leaflet-map"
+                role="region"
+                aria-label="Interactive Leaflet map of Kanjirappally healthcare facilities"
+              ></div>
+              <div class="kanji-map__readout" id="map-facility-readout">
+                Click any marker on the map to inspect distance &amp; capability
+              </div>
+            </div>
+
+            <div class="match-card" id="sim-match-card"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="screens-section" id="screens" aria-labelledby="screens-title">
       <div class="screens-head">
         <p class="clinic-kicker">Android App v1.0.4</p>
@@ -548,13 +682,8 @@
             <li>Offline fallback cache when mobile data drops</li>
           </ul>
           <div class="membership-card-footer">
-            <a
-              class="membership-link"
-              href="https://aroggyagram-3.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Test Triage Simulator &#8599;
+            <a class="membership-link" href="#simulator">
+              Test Triage Simulator &#8593;
             </a>
           </div>
         </article>
@@ -625,13 +754,7 @@
         >
           GitHub
         </a>
-        <a
-          href="https://aroggyagram-3.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Live Demo
-        </a>
+        <a href="#simulator">Simulator</a>
       </nav>
     </footer>
 

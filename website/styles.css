@@ -951,6 +951,401 @@ MIT License, Copyright (c) Nawsome
   background: #262626;
 }
 
+/* Interactive Triage Simulator */
+.sim-section {
+  padding-block: var(--section-padding);
+  background: var(--lab-muted-surface);
+  color: var(--ink);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-head,
+.sim-layout {
+  width: var(--section-grid-width);
+  margin-inline: auto;
+}
+
+.sim-head .clinic-kicker {
+  text-align: left;
+  margin-inline: 0;
+  margin-bottom: 12px;
+}
+
+.sim-head h2 {
+  font: 400 var(--section-heading-size)/var(--section-heading-leading) "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.sim-sub {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: var(--section-copy-size);
+}
+
+.sim-layout {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sim-phone,
+.sim-output {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.sim-phone__notch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-online-dot {
+  color: #0d6b5d;
+  font-weight: 800;
+}
+
+.sim-field {
+  margin-top: 16px;
+}
+
+.sim-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.sim-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sim-label-row .sim-label {
+  margin-bottom: 0;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--lab-muted-surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.preset-chip.is-active {
+  background: var(--lab-teal);
+  border-color: var(--lab-teal);
+  color: #ffffff;
+}
+
+.sim-select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.sim-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  resize: vertical;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--lab-muted-surface);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sim-run-btn {
+  margin-top: 18px;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lab-teal);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.16s, transform 0.14s;
+}
+
+.sim-run-btn:hover {
+  background: #0d6b5d;
+}
+
+.sim-output__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sim-output__eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.sim-output__title {
+  margin: 4px 0 0;
+  font: 400 26px/1.1 "Instrument Serif", Georgia, serif;
+}
+
+.sim-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.risk-badge,
+.state-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.risk-badge--critical { background: #fef2f2; color: #b42318; border: 1px solid #fecaca; }
+.risk-badge--high { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+.risk-badge--moderate { background: #fefce8; color: #a16207; border: 1px solid #fef08a; }
+.risk-badge--low { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.state-badge { background: var(--teal-soft); color: var(--teal); }
+
+.sim-metrics-row {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-metric-box {
+  background: var(--lab-muted-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.sim-metric-box span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sim-metric-box strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.sim-directives {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f0f9f6;
+  border: 1px solid #cde5dd;
+  font-size: 13px;
+}
+
+.sim-directives.is-emergency {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.sim-directives ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.sim-map-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 12px;
+}
+
+.kanji-map,
+.match-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--lab-muted-surface);
+  font-size: 12.5px;
+}
+
+.kanji-map__header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.kanji-leaflet-map {
+  width: 100%;
+  height: 175px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  z-index: 1;
+}
+
+.kanji-map__readout {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.lf-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.lf-pin--patient { background: #d62828; }
+.lf-pin--hospital { background: #005448; }
+.lf-pin--chc { background: #0d6b5d; }
+.lf-pin--pharmacy { background: #7c3aed; }
+.lf-pin--responder { background: #2563eb; }
+
+.lf-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+
+.match-score-bar {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: #dce5e2;
+  overflow: hidden;
+}
+
+.match-score-bar > div {
+  height: 100%;
+  background: var(--lab-teal);
+}
+
+[data-theme="dark"] .sim-section {
+  background: #081210;
+  color: #e6f2ef;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .sim-phone,
+[data-theme="dark"] .sim-output,
+[data-theme="dark"] .sim-textarea,
+[data-theme="dark"] .sim-select {
+  background: #122420;
+  color: #e6f2ef;
+  border-color: rgba(94, 234, 212, 0.16);
+}
+
+[data-theme="dark"] .preset-chip:not(.is-active),
+[data-theme="dark"] .toggle-pill,
+[data-theme="dark"] .sim-metric-box,
+[data-theme="dark"] .kanji-map,
+[data-theme="dark"] .match-card {
+  background: #0e1c19;
+  color: #e6f2ef;
+  border-color: rgba(94, 234, 212, 0.14);
+}
+
+[data-theme="dark"] .sim-directives {
+  background: #0f2923;
+  border-color: rgba(94, 234, 212, 0.24);
+  color: #e6f2ef;
+}
+
+[data-theme="dark"] .sim-directives.is-emergency {
+  background: #2b1215;
+  border-color: rgba(254, 202, 202, 0.28);
+  color: #fee2e2;
+}
+
+[data-theme="dark"] .sim-sub,
+[data-theme="dark"] .sim-phone__notch,
+[data-theme="dark"] .sim-output__eyebrow,
+[data-theme="dark"] .sim-metric-box span,
+[data-theme="dark"] .kanji-map__header,
+[data-theme="dark"] .kanji-map__readout {
+  color: #a6c4bd;
+}
+
+@media (width <= 900px) {
+  .sim-layout,
+  .sim-map-grid,
+  .sim-metrics-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Real App Screenshots Grid */
 .screens-section {
   padding-block: var(--section-padding);
