@@ -125,8 +125,8 @@ code {
 }
 
 .lab-hero {
-  --lab-unit: calc(100vw / 1944);
-  --lab-gutter: calc(64 * var(--lab-unit));
+  --lab-unit: clamp(0.78px, min(100vw / 1600, 100vh / 960), 1.06px);
+  --lab-gutter: calc(56 * var(--lab-unit));
   z-index: 2;
   color: #fffdf9;
   pointer-events: none;
@@ -192,11 +192,11 @@ code {
 }
 
 .lab-nav a {
-  min-height: calc(32 * var(--lab-unit));
+  min-height: calc(34 * var(--lab-unit));
   padding: 0 calc(14 * var(--lab-unit));
   border-radius: calc(19 * var(--lab-unit));
   color: #242022;
-  font-size: calc(13 * var(--lab-unit));
+  font-size: max(12px, calc(13 * var(--lab-unit)));
   place-items: center;
   font-weight: 600;
   line-height: 1;
@@ -308,9 +308,9 @@ code {
 }
 
 .sample-metrics dt {
-  font-size: calc(11 * var(--lab-unit));
+  font-size: max(11px, calc(12 * var(--lab-unit)));
   color: #fffdf9e0;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.3;
 }
 
@@ -384,10 +384,10 @@ code {
 
 .lab-notes {
   right: var(--lab-gutter);
-  bottom: calc(40 * var(--lab-unit));
+  bottom: calc(36 * var(--lab-unit));
   left: var(--lab-gutter);
-  grid-template-columns: repeat(3, calc(210 * var(--lab-unit))) 1fr calc(270 * var(--lab-unit));
-  column-gap: calc(80 * var(--lab-unit));
+  grid-template-columns: repeat(3, calc(215 * var(--lab-unit))) 1fr calc(295 * var(--lab-unit));
+  column-gap: calc(48 * var(--lab-unit));
   pointer-events: auto;
   align-items: start;
   display: grid;
