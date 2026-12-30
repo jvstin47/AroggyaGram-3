@@ -858,7 +858,6 @@ code {
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x proximity;
   padding-bottom: 8px;
 }
 
