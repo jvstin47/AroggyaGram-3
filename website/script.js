@@ -241,15 +241,16 @@
   // 8. Achievements Data Renderer & Photo Lightbox
   const achievementsContainer = document.getElementById('achievements-list');
   const lightbox = document.getElementById('photo-lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxImg = document.getElementById('lightbox-img') || (lightbox ? lightbox.querySelector('.lightbox-img') : null);
+  const lightboxCaption = document.getElementById('lightbox-caption') || (lightbox ? lightbox.querySelector('.lightbox-caption') : null);
+  const lightboxClose = document.getElementById('lightbox-close') || (lightbox ? lightbox.querySelector('.lightbox-close') : null);
 
   function openLightbox(src, caption) {
     if (!lightbox || !lightboxImg || !lightboxCaption) return;
     lightboxImg.src = src;
     lightboxImg.alt = caption || 'App screenshot';
     lightboxCaption.textContent = caption || '';
+    lightbox.removeAttribute('hidden');
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     if (lightboxClose) lightboxClose.focus();
@@ -259,9 +260,13 @@
     if (!lightbox) return;
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
+    lightbox.setAttribute('hidden', '');
   }
 
   if (lightbox) {
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((btn) => {
+      btn.addEventListener('click', closeLightbox);
+    });
     if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
