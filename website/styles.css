@@ -388,6 +388,20 @@ code {
   grid-column: 5;
 }
 
+.lab-note a {
+  color: #dcf5ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(220, 245, 255, 0.36);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.lab-note a:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
 /* Loading Overlay */
 #loading {
   z-index: 30;
