@@ -1456,6 +1456,274 @@ tr:last-child td { border-bottom: none; }
   color: var(--lab-teal);
 }
 
+/* Theme Toggle & Dark Mode Wipe */
+.theme-toggle {
+  width: calc(32 * var(--lab-unit));
+  height: calc(32 * var(--lab-unit));
+  border-radius: 50%;
+  border: 0;
+  background: #e3f1ec;
+  color: var(--lab-teal);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-left: calc(2 * var(--lab-unit));
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle svg {
+  width: calc(15 * var(--lab-unit));
+  height: calc(15 * var(--lab-unit));
+}
+
+.theme-toggle:hover {
+  background: var(--lab-teal);
+  color: #ffffff;
+  transform: rotate(-12deg);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+[data-theme="dark"] body,
+html[data-theme="dark"] {
+  background: #081210;
+}
+
+[data-theme="dark"] .hero-pin {
+  background: #081210;
+}
+
+[data-theme="dark"] .clinic-about,
+[data-theme="dark"] .test-catalog,
+[data-theme="dark"] .screens-section {
+  background: #0b1715;
+  color: #e6f2ef;
+}
+
+[data-theme="dark"] .clinic-membership {
+  background: #081210;
+  color: #e6f2ef;
+}
+
+[data-theme="dark"] .clinic-faq,
+[data-theme="dark"] .site-footer {
+  background: #0b1715;
+  color: #e6f2ef;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .clinic-benefits,
+[data-theme="dark"] .clinic-benefit + .clinic-benefit,
+[data-theme="dark"] .faq-list,
+[data-theme="dark"] .faq-item {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .test-card,
+[data-theme="dark"] .screen-card {
+  background: #122420;
+  border-color: rgba(94, 234, 212, 0.14);
+}
+
+[data-theme="dark"] .membership-card:not(.membership-card-featured) {
+  background: #122420;
+  --plan-border: rgba(94, 234, 212, 0.16);
+  --plan-muted: #a6c4bd;
+  --plan-button: #e6f2ef;
+  --plan-button-text: #081512;
+  --plan-button-hover: #ffffff;
+}
+
+[data-theme="dark"] .test-card p,
+[data-theme="dark"] .screens-sub,
+[data-theme="dark"] .test-intro-text,
+[data-theme="dark"] .membership-lead,
+[data-theme="dark"] .faq-item p,
+[data-theme="dark"] .screen-meta span {
+  color: #a6c4bd;
+}
+
+[data-theme="dark"] .screen-meta strong {
+  color: #f0faf7;
+}
+
+[data-theme="dark"] .test-expand {
+  background: #e3f1ec;
+  color: #081512;
+}
+
+[data-theme="dark"] .clinic-kicker,
+[data-theme="dark"] .test-kicker {
+  color: #5eead4;
+}
+
+[data-theme="dark"] .faq-item summary:hover,
+[data-theme="dark"] .faq-item[open] summary {
+  color: #5eead4;
+}
+
+/* Number Odometer */
+.clinic-count {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 0.92;
+  vertical-align: bottom;
+}
+
+.odometer-digit {
+  display: inline-block;
+  height: 0.94em;
+  overflow: hidden;
+}
+
+.odometer-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.odometer-track span {
+  display: block;
+  height: 0.94em;
+  line-height: 0.94em;
+}
+
+/* Carousel Depth & Drag Lift */
+.screen-carousel {
+  perspective: 1100px;
+  cursor: grab;
+  user-select: none;
+}
+
+.screen-carousel.is-dragging {
+  cursor: grabbing;
+}
+
+.screen-carousel.is-dragging .screen-card {
+  transform: scale(0.985);
+}
+
+.screen-card {
+  transform: scale(var(--depth-scale, 1)) rotateY(var(--depth-ry, 0deg));
+  opacity: var(--depth-opacity, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Checkmark Draw */
+@media (prefers-reduced-motion: no-preference) {
+  .membership-includes li::before {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .membership-card.is-revealed .membership-includes li::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .membership-card.is-revealed .membership-includes li:nth-child(2)::before { transition-delay: 60ms; }
+  .membership-card.is-revealed .membership-includes li:nth-child(3)::before { transition-delay: 120ms; }
+  .membership-card.is-revealed .membership-includes li:nth-child(4)::before { transition-delay: 180ms; }
+  .membership-card.is-revealed .membership-includes li:nth-child(5)::before { transition-delay: 240ms; }
+}
+
+/* Responder Avatar Fan-Out */
+.responder-fan {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.responder-fan span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0d6b5d;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(16, 32, 29, 0.14);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.responder-fan span + span {
+  margin-left: -10px;
+}
+
+.responder-fan span:nth-child(2) { background: #14532d; }
+.responder-fan span:nth-child(3) { background: #0f766e; }
+.responder-fan span:nth-child(4) { background: #115e59; }
+
+.responder-fan small {
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--plan-muted, #625b62);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.responder-fan:hover span:nth-child(1),
+.responder-fan.is-fanned span:nth-child(1) { transform: translate(-2px, -3px) rotate(-6deg); }
+.responder-fan:hover span:nth-child(2),
+.responder-fan.is-fanned span:nth-child(2) { transform: translate(5px, -5px) rotate(-2deg); }
+.responder-fan:hover span:nth-child(3),
+.responder-fan.is-fanned span:nth-child(3) { transform: translate(12px, -4px) rotate(2deg); }
+.responder-fan:hover span:nth-child(4),
+.responder-fan.is-fanned span:nth-child(4) { transform: translate(19px, -2px) rotate(6deg); }
+.responder-fan:hover small,
+.responder-fan.is-fanned small { transform: translateX(20px); }
+
+/* Toast Stack */
+.toast-stack {
+  z-index: 40;
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast-item {
+  background: rgba(12, 31, 27, 0.94);
+  color: #e6f2ef;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+  animation: toast-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.toast-item.is-leaving {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 /* Mobile & Tablet */
 @media (width <= 767px) {
   :root {
@@ -1512,7 +1780,10 @@ tr:last-child td { border-bottom: none; }
     padding: 3px;
   }
   .lab-nav::-webkit-scrollbar { display: none; }
-  .lab-nav a { border-radius: 18px; min-height: 36px; padding-inline: 8px; font-size: 11px; }
+  .lab-nav a { border-radius: 18px; min-height: 36px; padding-inline: 7px; font-size: 11px; }
+  .theme-toggle { width: 32px; height: 32px; margin-left: 2px; }
+  .theme-toggle svg { width: 14px; height: 14px; }
+  .toast-stack { right: 16px; left: 16px; bottom: 16px; max-width: none; }
   .lab-intro { top: 118px; right: var(--lab-gutter); }
   .lab-intro h1 { max-width: 14ch; margin-top: 0; font-size: clamp(36px, 10.5vw, 54px); line-height: 0.95; }
   .lab-intro h1 span { white-space: normal; display: inline; }

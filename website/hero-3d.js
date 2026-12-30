@@ -150,7 +150,7 @@ const progressValueEl = loadingEl ? loadingEl.querySelector('.scene-progress-val
 const sceneHost = document.getElementById('scene');
 const heroStory = document.querySelector('.hero-story');
 const heroFrame = document.querySelector('.hero-frame');
-const noticeEl = document.getElementById('notice');
+const toastStack = document.getElementById('toast-stack');
 
 let progressPct = 0;
 let sceneDismissed = false;
@@ -176,11 +176,17 @@ function dismissLoader() {
 }
 
 function showNotice(msg) {
-  if (!noticeEl) return;
-  noticeEl.textContent = msg;
-  noticeEl.classList.add('is-visible');
+  if (!toastStack) return;
+  while (toastStack.children.length >= 3) {
+    toastStack.removeChild(toastStack.firstElementChild);
+  }
+  const item = document.createElement('div');
+  item.className = 'toast-item';
+  item.textContent = msg;
+  toastStack.appendChild(item);
   window.setTimeout(() => {
-    noticeEl.classList.remove('is-visible');
+    item.classList.add('is-leaving');
+    window.setTimeout(() => item.remove(), 220);
   }, 3200);
 }
 
@@ -1384,42 +1390,46 @@ function setupAboutInteractions() {
   }
 
   if (benefitsGrid && !reducedMotion && 'IntersectionObserver' in window) {
-    let rafId = 0;
-    const resetCounts = () => {
-      cancelAnimationFrame(rafId);
-      countEls.forEach((el) => {
-        el.textContent = '0';
-      });
-    };
-    const runCounts = () => {
-      cancelAnimationFrame(rafId);
-      const start = performance.now();
-      const dur = 1400;
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - (1 - t) * (1 - t);
-        countEls.forEach((el, idx) => {
-          el.textContent = String(Math.floor(targets[idx] * eased));
-        });
-        if (t < 1) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          countEls.forEach((el, idx) => {
-            el.textContent = String(targets[idx]);
-          });
+    const buildOdometer = (el, val) => {
+      const str = String(val);
+      el.replaceChildren();
+      for (const ch of str) {
+        const digit = Number.parseInt(ch, 10);
+        const wrap = document.createElement('span');
+        wrap.className = 'odometer-digit';
+        const track = document.createElement('span');
+        track.className = 'odometer-track';
+        for (let d = 0; d <= 9; d++) {
+          const cell = document.createElement('span');
+          cell.textContent = String(d);
+          track.appendChild(cell);
         }
-      };
-      rafId = requestAnimationFrame(tick);
+        track.style.transform = 'translateY(0%)';
+        wrap.appendChild(track);
+        wrap.dataset.targetDigit = String(Number.isNaN(digit) ? 0 : digit);
+        el.appendChild(wrap);
+      }
     };
 
-    resetCounts();
+    const setOdometer = (el, reset = false) => {
+      el.querySelectorAll('.odometer-digit').forEach((wrap, idx) => {
+        const track = wrap.querySelector('.odometer-track');
+        if (!track) return;
+        const d = reset ? 0 : Number.parseInt(wrap.dataset.targetDigit || '0', 10);
+        track.style.transitionDelay = reset ? '0ms' : `${idx * 90}ms`;
+        track.style.transform = `translateY(-${d * 10}%)`;
+      });
+    };
+
+    countEls.forEach((el, idx) => buildOdometer(el, targets[idx]));
+
     const gridObs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
-            runCounts();
+            requestAnimationFrame(() => countEls.forEach((el) => setOdometer(el, false)));
           } else if (!entry.isIntersecting) {
-            resetCounts();
+            countEls.forEach((el) => setOdometer(el, true));
           }
         }
       },
@@ -1523,55 +1533,206 @@ function setupDeviceOptimizedInteractions() {
     }
   }
 
-  // 3. Auto-scrolling screenshot strip (pauses on hover/touch/wheel)
+  // 3. Auto-scrolling screenshot strip + Carousel Depth + Drag Lift
   const strip = document.querySelector('[data-autoscroll-strip]');
-  if (strip && !reducedMotion) {
-    let paused = false;
-    let resumeTimer = 0;
-    let dir = 1;
-    const pause = (ms = 3200) => {
-      paused = true;
-      window.clearTimeout(resumeTimer);
-      if (ms > 0) {
-        resumeTimer = window.setTimeout(() => {
-          paused = false;
-        }, ms);
-      }
+  if (strip) {
+    const cards = Array.from(strip.querySelectorAll('.screen-card'));
+    const updateDepth = () => {
+      if (reducedMotion || cards.length === 0) return;
+      const rect = strip.getBoundingClientRect();
+      const center = rect.left + rect.width / 2;
+      cards.forEach((card) => {
+        const cr = card.getBoundingClientRect();
+        const cardCenter = cr.left + cr.width / 2;
+        const norm = Math.max(-1, Math.min(1, (cardCenter - center) / (rect.width * 0.65)));
+        const absN = Math.abs(norm);
+        card.style.setProperty('--depth-scale', (1 - absN * 0.065).toFixed(3));
+        card.style.setProperty('--depth-ry', `${(-norm * 6).toFixed(2)}deg`);
+        card.style.setProperty('--depth-opacity', (1 - absN * 0.22).toFixed(3));
+      });
     };
+    strip.addEventListener('scroll', updateDepth, { passive: true });
+    window.addEventListener('resize', updateDepth, { passive: true });
+    updateDepth();
 
-    strip.addEventListener('pointerenter', () => pause(0));
-    strip.addEventListener('pointerleave', () => pause(800));
-    strip.addEventListener('touchstart', () => pause(3500), { passive: true });
-    strip.addEventListener('wheel', () => pause(3500), { passive: true });
+    // Desktop drag-to-scroll with click-vs-drag guard
+    if (finePointer) {
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startScroll = 0;
 
-    let lastTick = performance.now();
-    let floatScroll = strip.scrollLeft;
-    const stepStrip = (now) => {
-      const dt = Math.min(0.05, (now - lastTick) / 1000);
-      lastTick = now;
-      if (!paused && !document.hidden) {
-        const maxScroll = strip.scrollWidth - strip.clientWidth;
-        if (maxScroll > 12) {
-          const rect = strip.getBoundingClientRect();
-          if (rect.bottom > 0 && rect.top < window.innerHeight) {
-            if (Math.abs(strip.scrollLeft - floatScroll) > 3) {
-              floatScroll = strip.scrollLeft;
+      strip.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startScroll = strip.scrollLeft;
+        strip.classList.add('is-dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) moved = true;
+        strip.scrollLeft = startScroll - dx;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        strip.classList.remove('is-dragging');
+      });
+
+      strip.addEventListener(
+        'click',
+        (e) => {
+          if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+          }
+        },
+        true
+      );
+    }
+
+    if (!reducedMotion) {
+      let paused = false;
+      let resumeTimer = 0;
+      let dir = 1;
+      const pause = (ms = 3200) => {
+        paused = true;
+        window.clearTimeout(resumeTimer);
+        if (ms > 0) {
+          resumeTimer = window.setTimeout(() => {
+            paused = false;
+          }, ms);
+        }
+      };
+
+      strip.addEventListener('pointerenter', () => pause(0));
+      strip.addEventListener('pointerleave', () => pause(800));
+      strip.addEventListener('touchstart', () => pause(3500), { passive: true });
+      strip.addEventListener('wheel', () => pause(3500), { passive: true });
+
+      let lastTick = performance.now();
+      let floatScroll = strip.scrollLeft;
+      const stepStrip = (now) => {
+        const dt = Math.min(0.05, (now - lastTick) / 1000);
+        lastTick = now;
+        if (!paused && !document.hidden) {
+          const maxScroll = strip.scrollWidth - strip.clientWidth;
+          if (maxScroll > 12) {
+            const rect = strip.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+              if (Math.abs(strip.scrollLeft - floatScroll) > 3) {
+                floatScroll = strip.scrollLeft;
+              }
+              floatScroll += dir * 34 * dt;
+              if (floatScroll >= maxScroll) {
+                floatScroll = maxScroll;
+                dir = -1;
+              } else if (floatScroll <= 0) {
+                floatScroll = 0;
+                dir = 1;
+              }
+              strip.scrollLeft = floatScroll;
+              updateDepth();
             }
-            floatScroll += dir * 34 * dt;
-            if (floatScroll >= maxScroll) {
-              floatScroll = maxScroll;
-              dir = -1;
-            } else if (floatScroll <= 0) {
-              floatScroll = 0;
-              dir = 1;
-            }
-            strip.scrollLeft = floatScroll;
           }
         }
-      }
+        requestAnimationFrame(stepStrip);
+      };
       requestAnimationFrame(stepStrip);
+    }
+  }
+
+  // 5. Dark Mode Wipe (ViewTransition circular clip-path)
+  const themeBtn = document.querySelector('.theme-toggle');
+  if (themeBtn) {
+    const applyTheme = (dark) => {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      showNotice(dark ? 'Night Shift clinical mode enabled' : 'Clinical Daylight mode enabled');
     };
-    requestAnimationFrame(stepStrip);
+    themeBtn.addEventListener('click', (e) => {
+      const nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      const rect = themeBtn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+      if (!reducedMotion && typeof document.startViewTransition === 'function') {
+        const vt = document.startViewTransition(() => applyTheme(nextDark));
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+            { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        });
+      } else {
+        applyTheme(nextDark);
+      }
+    });
+  }
+
+  // 6. Text Decode on clinical kickers & case ID
+  if (!reducedMotion) {
+    const glyphs = '0123456789ABCDEF#+-';
+    const decodeEl = (el) => {
+      const target = el.dataset.decodeText || el.textContent || '';
+      el.dataset.decodeText = target;
+      let frame = 0;
+      const total = 10;
+      const timer = window.setInterval(() => {
+        frame++;
+        const progress = frame / total;
+        el.textContent = target
+          .split('')
+          .map((ch, idx) => {
+            if (ch === ' ' || idx / target.length < progress) return ch;
+            return glyphs[(frame + idx * 3) % glyphs.length];
+          })
+          .join('');
+        if (frame >= total) {
+          window.clearInterval(timer);
+          el.textContent = target;
+        }
+      }, 32);
+    };
+
+    const decodeTargets = Array.from(document.querySelectorAll('.clinic-kicker, .test-kicker, .lab-sample h2'));
+    if ('IntersectionObserver' in window) {
+      const decObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              decodeEl(entry.target);
+              decObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      decodeTargets.forEach((el) => decObs.observe(el));
+    }
+  }
+
+  // 7. Responder Avatar Fan-Out & APK Download Toast
+  const fan = document.querySelector('.responder-fan');
+  if (fan) {
+    fan.addEventListener('click', () => {
+      fan.classList.toggle('is-fanned');
+      showNotice('Verified network: ASHA workers, EMTs, RNs & Medical Officers');
+    });
+  }
+
+  const apkBtn = document.querySelector('.lab-cta--secondary');
+  if (apkBtn) {
+    apkBtn.addEventListener('click', () => {
+      showNotice('Opening AroggyaGram v1.0.4 Android APK release (5.63 MB)');
+    });
   }
 
   // 4. Staggered scroll-triggered reveals

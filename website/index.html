@@ -54,6 +54,17 @@
               <a href="#screens">Screens</a>
               <a href="./achievements/">Achievements</a>
               <a href="./status/">Status</a>
+              <button
+                class="theme-toggle"
+                type="button"
+                aria-label="Toggle night shift theme"
+                aria-pressed="false"
+                title="Toggle night shift theme"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </button>
             </nav>
 
             <main class="lab-intro" id="home" tabindex="-1">
@@ -131,7 +142,7 @@
       </div>
     </section>
 
-    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
     <div id="loading" role="status" aria-live="polite">
       <div class="scene-progress">
@@ -501,6 +512,13 @@
             <li>Malayalam home-care and medicine guidance</li>
           </ul>
           <div class="membership-card-footer">
+            <div class="responder-fan" aria-label="Verified responder roles">
+              <span title="ASHA Worker">AS</span>
+              <span title="Emergency Medical Technician">EM</span>
+              <span title="Registered Nurse">RN</span>
+              <span title="Medical Officer">MD</span>
+              <small>Verified local network</small>
+            </div>
             <a class="membership-link" href="./how-it-works/">
               Read Care-Case flow &#8594;
             </a>
