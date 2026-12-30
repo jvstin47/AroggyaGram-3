@@ -713,14 +713,14 @@ MIT License, Copyright (c) Nawsome
   opacity: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 85% 31% at 22% 6%, #fff 51%, transparent 100%),
-    radial-gradient(ellipse 109% 36% at 26% 100%, #fff 53%, transparent 100%),
-    radial-gradient(ellipse 100% 23% at 110% 44%, #fff 16%, #ffffffa3 36%, transparent 72%),
-    radial-gradient(ellipse 105% 32% at 114% 62%, #00352d 24%, transparent 79%),
-    radial-gradient(ellipse 78% 72% at 62% 52%, var(--lab-teal) 36%, #fff 85%);
-  background-position: 0 0, 0 0, 80% 44%, 80% 20%, 45% 45%;
+    linear-gradient(to top, #ffffff 0%, #ffffff 34%, transparent 58%),
+    radial-gradient(ellipse 85% 32% at 22% 4%, #ffffff 55%, transparent 100%),
+    radial-gradient(ellipse 100% 22% at 110% 42%, #ffffff 16%, #ffffffa3 36%, transparent 72%),
+    radial-gradient(ellipse 95% 28% at 105% 48%, #00352d 22%, transparent 76%),
+    radial-gradient(ellipse 72% 52% at 68% 44%, var(--lab-teal) 32%, #ffffff 82%);
+  background-position: 0 0, 0 0, 80% 42%, 80% 24%, 48% 42%;
   background-repeat: no-repeat;
-  background-size: 100% 100%, 100% 100%, 135% 135%, 143% 144%, 110% 120%;
+  background-size: 100% 100%, 100% 100%, 135% 135%, 135% 135%, 110% 110%;
   position: absolute;
   inset: 0;
   transition: opacity 0.42s;
@@ -1657,10 +1657,18 @@ html[data-theme="dark"] {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
+[data-theme="dark"] .clinic-benefit,
 [data-theme="dark"] .test-card,
 [data-theme="dark"] .screen-card {
   background: #122420;
   border-color: rgba(94, 234, 212, 0.14);
+}
+
+[data-theme="dark"] .clinic-benefit::before {
+  background:
+    linear-gradient(to top, #122420 0%, #122420 34%, transparent 58%),
+    radial-gradient(ellipse 85% 32% at 22% 4%, #122420 55%, transparent 100%),
+    radial-gradient(ellipse 72% 52% at 68% 44%, rgba(94, 234, 212, 0.22) 28%, transparent 78%);
 }
 
 [data-theme="dark"] .membership-card:not(.membership-card-featured) {
