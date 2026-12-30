@@ -154,6 +154,7 @@ const toastStack = document.getElementById('toast-stack');
 
 let progressPct = 0;
 let sceneDismissed = false;
+const loadStartedAt = performance.now();
 
 function setProgress(pct) {
   progressPct = Math.max(progressPct, Math.min(100, Math.round(pct)));
@@ -166,13 +167,16 @@ function dismissLoader() {
   if (sceneDismissed) return;
   sceneDismissed = true;
   setProgress(100);
-  document.body.classList.add('is-scene-ready');
-  if (loadingEl) {
-    loadingEl.classList.add('is-ready');
-    window.setTimeout(() => {
-      loadingEl.setAttribute('hidden', '');
-    }, 600);
-  }
+  const remaining = Math.max(0, 2000 - (performance.now() - loadStartedAt));
+  window.setTimeout(() => {
+    document.body.classList.add('is-scene-ready');
+    if (loadingEl) {
+      loadingEl.classList.add('is-ready');
+      window.setTimeout(() => {
+        loadingEl.setAttribute('hidden', '');
+      }, 600);
+    }
+  }, remaining);
 }
 
 function showNotice(msg) {
